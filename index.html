@@ -1,0 +1,2599 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale Pro WEB</title>
+<!-- TEST-MARK-123 -->
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI, Arial, sans-serif;
+  font-size:13px;
+  background:#fff;
+}
+
+#menu-bar{
+  height:28px;
+  border-bottom:1px solid #bdbdbd;
+  background:#f0f0f0;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:0 8px;
+}
+
+.menu-item{
+  padding:4px 8px;
+  border-radius:3px;
+  cursor:default;
+}
+
+.menu-item:hover{
+  background:#c8c8c8;
+}
+
+#workspace{
+  display:flex;
+  height:calc(100vh - 28px);
+}
+
+#left-panel{
+  width:230px;
+  border-right:1px solid #bdbdbd;
+  background:#e9e9e9;
+  padding:10px;
+}
+
+.panel-title{
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+.cmd-btn{
+  width:100%;
+  margin-bottom:8px;
+  padding:6px;
+  background:#d9d9d9;
+  border:1px solid #a0a0a0;
+  cursor:pointer;
+}
+
+.cmd-btn:hover{
+  background:#cfcfcf;
+}
+
+#main-area{
+  flex:1;
+  background:#ffffff;
+}
+
+#tabs-bar{
+  height:28px;
+  border-bottom:1px solid #bdbdbd;
+  background:#f0f0f0;
+  display:flex;
+  align-items:flex-end;
+  gap:2px;
+  padding:0 6px;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+}
+
+.tab-btn{
+  height:32px;
+  border-radius:10px 10px 0 0;
+  border:1px solid rgba(15,23,42,.12);
+  border-bottom:none;
+  background:#f3f5f9;
+  color:#0f172a;
+  cursor:pointer;
+  transition:all .12s ease;
+  padding:4px 14px;
+  box-shadow:0 2px 6px rgba(15,23,42,.05);
+}
+
+.tab-btn.active{
+  background:#ffffff;
+}
+
+.tab-close{
+  position:absolute;
+  right:6px;
+  top:50%;
+  transform:translateY(-50%);
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  font-size:12px;
+}
+
+#tab-content{
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.form-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:8px;
+}
+
+.form-row label{
+  width:160px;
+}
+
+.inp{
+  width:220px;
+  padding:6px 10px;
+  border-radius:10px;
+  border:1px solid rgba(15,23,42,.14);
+  background:#ffffff;
+  color:#0f172a;
+  font-size:13px;
+  transition:border-color .12s ease, box-shadow .12s ease;
+}
+
+.inp:focus{
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
+  outline:none;
+}
+
+.txt{
+  width:100%;
+  height:180px;
+  padding:10px 12px;
+  border-radius:12px;
+  border:1px solid rgba(15,23,42,.14);
+  background:#ffffff;
+  resize:none;
+  font-size:13px;
+  color:#0f172a;
+
+  white-space:pre-wrap;
+  word-break:break-word;
+  line-height:1.4;
+
+  transition:border-color .12s ease, box-shadow .12s ease;
+}
+
+.txt:focus{
+  border-color:#2563eb;
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
+  outline:none;
+}
+.obs-table{
+  width:520px;
+  border-collapse:collapse;
+  table-layout:fixed;
+}
+
+.obs-table th, .obs-table td{
+  border:1px solid #a0a0a0;
+  padding:4px;
+  text-align:center;
+}
+.obs-table th{
+  background:#f0f0f0;
+  font-weight:bold;
+}
+
+.group-box{
+  width:880px;
+}
+
+.obs-table{
+  width:100%;
+}
+
+.obs-cell{
+  width:100%;
+  box-sizing:border-box;
+  padding:3px 6px;
+  border:1px solid #a0a0a0;
+  background:#ffffff;
+  font-size:13px;
+  text-align:left;
+}
+
+/* ===== Modern UI theme (no logic changes) ===== */
+:root{
+  --bg: #f4f6fb;
+  --panel: #ffffff;
+  --panel2:#ffffff;
+  --card: #ffffff;
+  --card2:#ffffff;
+
+  --text: #0f172a;
+  --muted:#475569;
+
+  --border: rgba(15,23,42,.12);
+  --border2: rgba(15,23,42,.16);
+
+  --accent:#2563eb;
+  --accent2:#1d4ed8;
+
+  --shadow: 0 10px 28px rgba(15,23,42,.10);
+  --shadow2: 0 6px 16px rgba(15,23,42,.10);
+
+  --radius: 14px;
+  --radius2: 10px;
+}
+
+body{
+  background: var(--bg);
+}
+
+body.modal-open{
+  overflow:hidden;
+}
+
+#workspace{
+  height: 100vh;
+  gap: 14px;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+#left-panel{
+  width:260px;
+  background:#ffffff;
+  border:1px solid rgba(15,23,42,.10);
+  border-radius:14px;
+  box-shadow:0 6px 18px rgba(15,23,42,.08);
+  padding:16px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.panel-title{
+  font-size:12px;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+  color:#64748b;
+  margin-bottom:6px;
+}
+#main-area{
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+#tabs-bar{
+  height: 44px;
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+  border-bottom: 1px solid var(--border);
+  padding: 8px 10px;
+  gap: 8px;
+}
+
+.tab-btn{
+  height:30px;
+  min-width:120px;
+  padding:4px 26px 4px 14px;
+  border-radius:8px 8px 0 0;
+  border:1px solid rgba(15,23,42,.14);
+  border-bottom:none;
+  background:#f3f5f9;
+  color:#0f172a;
+  cursor:pointer;
+  position:relative;
+  display:flex;
+  cursor:pointer;
+  justify-content:center;
+  text-align:center;
+  align-items:center;
+  white-space:nowrap;
+  transition:background .12s ease;
+}
+
+.tab-btn:hover{
+  background: rgba(255,255,255,.06);
+  transform:translateY(-1px);
+  border-color: var(--border2);
+}
+
+.tab-btn:active{
+  transform: translateY(1px);
+}
+
+.tab-btn.active{
+  background:#ffffff;
+  border-color:rgba(15,23,42,.16);
+  box-shadow:0 6px 16px rgba(37,99,235,.18);
+  transform:translateY(1px);
+}
+
+.tab-close{
+  position:absolute;
+  right:6px;
+  top:50%;
+  transform:translateY(-50%);
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  font-size:12px;
+  color:#475569;
+}
+
+.tab-close:hover{
+  color:#0f172a;
+}
+
+.tab-close:hover{
+  color: rgba(15,23,42,.95);
+}
+
+#tab-content{
+  padding:24px 28px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.group-box{
+  width:100%;
+  max-width:980px;
+  background:#ffffff !important;
+  border:1px solid rgba(15,23,42,.10) !important;
+  border-radius:14px;
+  box-shadow:0 8px 24px rgba(15,23,42,.06);
+  padding:18px !important;
+  transition:box-shadow .15s ease, transform .06s ease, opacity .12s ease;
+}
+
+.group-box:hover{
+  box-shadow:0 12px 30px rgba(15,23,42,.10);
+}
+
+.group-box{
+  animation:fadeInBox .12s ease;
+}
+
+@keyframes fadeInBox{
+  from{opacity:0; transform:translateY(4px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+.form-row{
+  gap: 12px;
+}
+
+.form-row label{
+  color: var(--muted);
+}
+
+.inp{
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.04);
+  color: var(--text);
+  outline: none;
+}
+
+.inp:focus{
+  border-color: rgba(96,165,250,.60);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.18);
+}
+
+.inp:hover{
+  border-color:rgba(96,165,250,.45);
+}
+
+.txt{
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.04);
+  color: var(--text);
+  outline: none;
+}
+
+.txt:focus{
+  border-color: rgba(96,165,250,.60);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.18);
+}
+
+.cmd-btn{
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+  color: var(--text);
+  padding: 10px 10px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.18);
+  transition: transform .06s ease, filter .12s ease, border-color .12s ease;
+}
+
+.cmd-btn:hover{
+  filter: brightness(1.05);
+  transform:translateY(-1px);
+  border-color: var(--border2);
+}
+
+.cmd-btn:active{
+  transform: translateY(1px);
+}
+
+#btn-calc{
+  background: linear-gradient(180deg, rgba(59,130,246,.55), rgba(59,130,246,.28));
+  border-color: rgba(96,165,250,.55);
+}
+
+#popup-type, #popup-obs{
+  background:#ffffff !important;
+  border: 1px solid rgba(255,255,255,.16) !important;
+  border-radius: 16px;
+  box-shadow:0 30px 80px rgba(15,23,42,.25);
+  color: var(--text);
+  opacity:0;
+  transform:translate(-50%,-48%) scale(.96);
+  transition:opacity .10s ease, transform .10s ease;
+}
+
+
+#popup-type button, #popup-obs button{
+  width: auto;
+}
+
+.obs-table th{
+  background: rgba(255,255,255,.05);
+  color: var(--muted);
+}
+
+#tab-content thead th{
+  position:sticky;
+  top:0;
+  background:#ffffff;
+  z-index:2;
+}
+
+.obs-table th, .obs-table td{
+  border-color: rgba(255,255,255,.14) !important;
+}
+
+#results-tbody tr:hover{
+  background:rgba(37,99,235,.06);
+}
+
+.obs-cell{
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.03);
+  color: var(--text);
+}
+
+.obs-cell:focus{
+  border-color: rgba(96,165,250,.60);
+  box-shadow: 0 0 0 3px rgba(59,130,246,.18);
+  outline: none;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<div id="workspace">
+
+  <div id="left-panel">
+  <div class="panel-title">Команды</div>
+
+  <button class="cmd-btn" id="btn-add">
+    Добавить неопределенность
+  </button>
+
+  <button class="cmd-btn" id="btn-save">
+    Сохранить проект
+  </button>
+
+  <button class="cmd-btn" id="btn-open">
+    Открыть проект
+  </button>
+
+  <button class="cmd-btn" id="btn-calc">
+    Рассчитать (F9)
+  </button>
+
+  <button class="cmd-btn" id="btn-pdf" style="display:none;">
+  Отчет PDF
+</button>
+
+<button class="cmd-btn" id="btn-pareto" style="display:none;">
+  Диаграмма Парето
+</button>
+
+</div>
+
+  <div id="main-area">
+    <div id="tabs-bar"></div>
+    <div id="tab-content"></div>
+  </div>
+
+  <div id="popup-type" style="
+    display:none;
+    position:fixed;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    background:#ffffff;
+    border:1px solid rgba(15,23,42,.15);
+    padding:20px;
+    box-shadow:0 2px 6px rgba(0,0,0,.3);
+  ">
+    <div style="margin-bottom:10px;font-weight:bold;text-align:center;">
+  Выберите тип стандартной неопределенности:
+</div>
+
+<div style="
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin-top:10px;
+">
+  <button id="btn-type-a" class="cmd-btn" style="width:120px;">Тип A</button>
+  <button id="btn-type-b" class="cmd-btn" style="width:120px;">Тип B</button>
+</div>
+  </div>
+
+
+  <div id="popup-obs" style="
+    display:none;
+    position:fixed;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    background:#e9e9e9;
+    border:1px solid #9a9a9a;
+    padding:14px;
+    box-shadow:0 2px 6px rgba(0,0,0,.3);
+    z-index:99999;
+    width:560px;
+    max-height:80vh;
+    overflow:auto;
+  ">
+    <div style="font-weight:bold;margin-bottom:10px;">Наблюдения (тип A)</div>
+    <div id="popup-obs-content"></div>
+
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+      <button class="cmd-btn" id="btn-obs-cancel" style="width:120px;margin-bottom:0;">Отмена</button>
+      <button class="cmd-btn" id="btn-obs-ok" style="width:120px;margin-bottom:0;">OK</button>
+    </div>
+  </div>
+
+
+
+</div>
+
+<input id="file-open" type="file" accept=".json,application/json" style="display:none;">
+
+<script>
+console.log("JS START");
+const API_URL="http://127.0.0.1:8010/api/calc";
+
+async function apiCalc(payload){
+  const r=await fetch(API_URL,{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify(payload)
+  });
+  return await r.json();
+}
+
+let tabs = [];
+let activeTabId = null;
+let tabCounter = 0;
+
+function escapeHtml(s){
+  return String(s ?? "")
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+function setActiveTab(id){
+  activeTabId = id;
+  renderTabs();
+  renderActiveTab();
+}
+
+function closeTab(id){
+  const idx = tabs.findIndex(t => t.id === id);
+  if(idx === -1) return;
+
+  const wasActive = (activeTabId === id);
+  tabs.splice(idx, 1);
+
+  if(!tabs.length){
+    activeTabId = null;
+  }else if(wasActive){
+    const newIdx = Math.max(0, idx - 1);
+    activeTabId = tabs[newIdx].id;
+  }
+
+  renderTabs();
+  renderActiveTab();
+}
+
+function renderTabs(){
+  const bar = document.getElementById("tabs-bar");
+  if(!bar) return;
+
+  let html = "";
+  for(const t of tabs){
+    const isActive = (t.id === activeTabId);
+    html += `
+      <div class="tab-btn ${isActive ? "active" : ""}" data-tab="${escapeHtml(t.id)}">
+        ${escapeHtml((t.symbol && String(t.symbol).trim()) ? String(t.symbol).trim() : (t.title + " ?"))}
+        <button class="tab-close" data-close="${escapeHtml(t.id)}">&#10005;</button>
+      </div>
+    `;
+  }
+  bar.innerHTML = html;
+
+  bar.querySelectorAll("[data-tab]").forEach(el=>{
+    el.onclick = (e)=>{
+      if(e.target && e.target.getAttribute && e.target.getAttribute("data-close")) return;
+      setActiveTab(el.getAttribute("data-tab"));
+    };
+  });
+
+  bar.querySelectorAll("[data-close]").forEach(btn=>{
+    btn.onclick = (e)=>{
+      e.stopPropagation();
+      closeTab(btn.getAttribute("data-close"));
+    };
+  });
+}
+
+function renderActiveTab(){
+  const box = document.getElementById("tab-content");
+  if(!box) return;
+
+  const t = tabs.find(x => x.id === activeTabId);
+  if(!t){
+    box.innerHTML = "";
+    return;
+  }
+
+  if(t.kind === "A"){
+    box.innerHTML = renderTypeAForm(t);
+    bindTypeAHandlers(t);
+    return;
+  }
+
+  if(t.kind === "B"){
+    box.innerHTML = renderTypeBForm(t);
+    bindTypeBHandlers(t);
+    return;
+  }
+
+  if(t.kind === "R"){
+    box.innerHTML = renderResultsForm(t.results || {});
+    const btn = document.getElementById("btn-close-results");
+    if(btn){
+      btn.onclick = ()=>closeTab(t.id);
+    }
+    bindResultsHandlers(t);
+    return;
+  }
+
+  box.innerHTML = "";
+}
+
+function createTypeATab(){
+  tabCounter += 1;
+  const id = "tab_" + tabCounter;
+
+  const tab = {
+    id,
+    kind: "A",
+    title: "Неопределенность",
+    symbol: "",
+    unit: "",
+    desc: "",
+    n: "",
+    observations: []
+  };
+
+  tabs.push(tab);
+  setActiveTab(id);
+}
+
+function createTypeBTab(){
+  tabCounter += 1;
+  const id = "tab_" + tabCounter;
+
+  const tab = {
+    id,
+    kind: "B",
+    title: "Неопределенность",
+    symbol: "",
+    unit: "",
+    desc: "",
+
+    distribution: "Прямоугольное",
+
+    intervalMode: "center",   // "center" | "bounds"
+
+    x0: "",
+    a: "",
+
+    low: "",
+    high: "",
+
+    p: "0.9545",
+
+    divider: "",
+    u: ""
+  };
+
+  tabs.push(tab);
+  setActiveTab(id);
+}
+
+function parseNumberSafe(s){
+  const v = String(s ?? "").replace(",", ".").trim();
+  if(!v) return null;
+  const n = Number(v);
+  if(!Number.isFinite(n)) return null;
+  return n;
+}
+
+function calcTypeBDivider(distribution, p){
+  if(distribution === "Нормальное"){
+    if(p === "0.90") return 1.645;
+    if(p === "0.95") return 1.960;
+    if(p === "0.9545") return 2.000;
+    if(p === "0.99") return 2.576;
+    if(p === "0.9973") return 3.000;
+    return 2.000;
+  }
+
+  if(distribution === "Прямоугольное") return Math.sqrt(3);
+  if(distribution === "Треугольное") return Math.sqrt(6);
+  if(distribution === "U-образное") return Math.sqrt(2);
+
+  if(distribution === "Трапециевидное"){
+    const beta = 0.5;
+    return Math.sqrt(6 / (1 + beta*beta));
+  }
+
+  return Math.sqrt(3);
+}
+
+function calcTypeB_a_fromBounds(low, high){
+  const L = parseNumberSafe(low);
+  const H = parseNumberSafe(high);
+  if(L === null || H === null) return null;
+  return Math.abs(H - L) / 2;
+}
+
+function calcTypeB_x0_fromBounds(low, high){
+  const L = parseNumberSafe(low);
+  const H = parseNumberSafe(high);
+  if(L === null || H === null) return null;
+  return (H + L) / 2;
+}
+
+function calcTypeB_u(distribution, a, p){
+  const A = parseNumberSafe(a);
+  if(A === null) return null;
+
+  const div = calcTypeBDivider(distribution, p);
+  if(!Number.isFinite(div) || div === 0) return null;
+
+  return A / div;
+}
+
+function renderTypeBForm(t){
+  if(t.distribution === undefined) t.distribution = "Прямоугольное";
+  if(t.intervalMode === undefined) t.intervalMode = "center";
+
+  if(t.x0 === undefined) t.x0 = "";
+  if(t.a === undefined) t.a = "";
+
+  if(t.low === undefined) t.low = "";
+  if(t.high === undefined) t.high = "";
+
+  if(t.p === undefined) t.p = "0.9545";
+  if(t.divider === undefined) t.divider = "";
+  if(t.u === undefined) t.u = "";
+
+  const isNormal = (t.distribution === "Нормальное");
+  const isCenter = (t.intervalMode === "center");
+
+  return `
+  <div class="group-box" style="background:#efefef;border:1px solid #c0c0c0;padding:10px;margin-bottom:10px;">
+
+    <div style="font-weight:bold;margin-bottom:8px;">Общие данные</div>
+
+    <div class="form-row">
+      <label>Условное обозначение:</label>
+      <input class="inp" autocomplete="off" id="b-symbol" style="width:90px;" value="${escapeHtml(t.symbol)}">
+
+      <label style="width:150px;">Единица измерения:</label>
+      <input class="inp" autocomplete="off" id="b-unit" style="width:70px;" value="${escapeHtml(t.unit)}">
+    </div>
+
+    <div class="form-row" style="align-items:flex-start;">
+      <label style="margin-top:6px;">Описание источника неопределенности:</label>
+      <textarea class="txt" autocomplete="off" id="b-desc">${escapeHtml(t.desc)}</textarea>
+    </div>
+
+  </div>
+
+  <div class="group-box" style="background:#efefef;border:1px solid #c0c0c0;padding:10px;">
+
+    <div style="font-weight:bold;margin-bottom:8px;">
+      Оценка стандартной неопределенности (тип B)
+    </div>
+
+    <div class="form-row">
+      <label>Распределение вероятности:</label>
+      <select class="inp" id="b-dist" style="width:160px;">
+        <option ${t.distribution==="Нормальное"?"selected":""}>Нормальное</option>
+        <option ${t.distribution==="Прямоугольное"?"selected":""}>Прямоугольное</option>
+        <option ${t.distribution==="Треугольное"?"selected":""}>Треугольное</option>
+        <option ${t.distribution==="Трапециевидное"?"selected":""}>Трапециевидное</option>
+        <option ${t.distribution==="U-образное"?"selected":""}>U-образное</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Задание интервала:</label>
+
+      <label style="width:auto;">
+        <input type="radio" name="b-mode" id="b-mode-center" ${isCenter?"checked":""}>
+        Центр и полуширина
+      </label>
+
+      <label style="width:auto;margin-left:20px;">
+        <input type="radio" name="b-mode" id="b-mode-bounds" ${!isCenter?"checked":""}>
+        Нижняя и верхняя граница
+      </label>
+    </div>
+
+    ${isCenter ? `
+    <div class="form-row" style="gap:10px;">
+      <label style="width:160px;">Центр интервала x0:</label>
+      <input class="inp" autocomplete="off" id="b-x0" style="width:120px;" value="${escapeHtml(t.x0)}">
+
+      <label style="width:170px;">Полуширина интервала a:</label>
+      <input class="inp" autocomplete="off" id="b-a" style="width:120px;" value="${escapeHtml(t.a)}">
+
+      <label style="width:150px;${isNormal?"":"visibility:hidden;"}">Уровень доверия p:</label>
+      <select class="inp" id="b-p" style="width:90px;${isNormal?"":"visibility:hidden;"}">
+        <option ${t.p==="0.90"?"selected":""}>0.90</option>
+        <option ${t.p==="0.95"?"selected":""}>0.95</option>
+        <option ${t.p==="0.9545"?"selected":""}>0.9545</option>
+        <option ${t.p==="0.99"?"selected":""}>0.99</option>
+        <option ${t.p==="0.9973"?"selected":""}>0.9973</option>
+      </select>
+    </div>
+    ` : `
+        <div class="form-row" style="gap:10px;">
+      <label style="width:160px;">Нижняя граница:</label>
+      <input class="inp" autocomplete="off" id="b-low" style="width:120px;" value="${escapeHtml(t.low)}">
+
+      <label style="width:170px;">Верхняя граница:</label>
+      <input class="inp" autocomplete="off" id="b-high" style="width:120px;" value="${escapeHtml(t.high)}">
+
+      <label style="width:150px;${isNormal?"":"visibility:hidden;"}">Уровень доверия p:</label>
+      <select class="inp" id="b-p" style="width:90px;${isNormal?"":"visibility:hidden;"}">
+        <option ${t.p==="0.90"?"selected":""}>0.90</option>
+        <option ${t.p==="0.95"?"selected":""}>0.95</option>
+        <option ${t.p==="0.9545"?"selected":""}>0.9545</option>
+        <option ${t.p==="0.99"?"selected":""}>0.99</option>
+        <option ${t.p==="0.9973"?"selected":""}>0.9973</option>
+      </select>
+    </div>
+    `}
+
+  </div>
+  `;
+}
+
+function bindTypeBHandlers(t){
+  const symbolEl = document.getElementById("b-symbol");
+  const unitEl = document.getElementById("b-unit");
+  const descEl = document.getElementById("b-desc");
+
+  const distEl = document.getElementById("b-dist");
+
+  const modeCenterEl = document.getElementById("b-mode-center");
+  const modeBoundsEl = document.getElementById("b-mode-bounds");
+
+  const x0El = document.getElementById("b-x0");
+  const aEl = document.getElementById("b-a");
+
+  const lowEl = document.getElementById("b-low");
+  const highEl = document.getElementById("b-high");
+
+  const pEl = document.getElementById("b-p");
+
+  function recalcInternal(){
+    let aForCalc = t.a;
+
+    if(t.intervalMode === "bounds"){
+      const a2 = calcTypeB_a_fromBounds(t.low, t.high);
+      if(a2 === null){
+        aForCalc = "";
+      }else{
+        aForCalc = String(a2);
+      }
+
+      const x02 = calcTypeB_x0_fromBounds(t.low, t.high);
+      if(x02 !== null){
+        t.x0 = String(x02);
+      }
+    }
+
+    const div = calcTypeBDivider(t.distribution, t.p);
+    t.divider = Number.isFinite(div) ? String(div.toFixed(6)) : "";
+
+    const u = calcTypeB_u(t.distribution, aForCalc, t.p);
+    t.u = (u === null) ? "" : String(u.toFixed(6));
+  }
+
+  if(symbolEl) symbolEl.oninput = ()=>{ t.symbol = symbolEl.value; renderTabs(); };
+  if(unitEl) unitEl.oninput = ()=>{ t.unit = unitEl.value; };
+  if(descEl) descEl.oninput = ()=>{ t.desc = descEl.value; };
+
+  if(distEl) distEl.onchange = ()=>{
+    t.distribution = distEl.value;
+    renderActiveTab();
+  };
+
+  if(modeCenterEl) modeCenterEl.onchange = ()=>{
+    t.intervalMode = "center";
+    renderActiveTab();
+  };
+
+  if(modeBoundsEl) modeBoundsEl.onchange = ()=>{
+    t.intervalMode = "bounds";
+    renderActiveTab();
+  };
+
+  if(x0El) x0El.oninput = ()=>{ t.x0 = x0El.value; recalcInternal(); };
+  if(aEl) aEl.oninput = ()=>{ t.a = aEl.value; recalcInternal(); };
+
+  if(lowEl) lowEl.oninput = ()=>{ t.low = lowEl.value; recalcInternal(); };
+  if(highEl) highEl.oninput = ()=>{ t.high = highEl.value; recalcInternal(); };
+
+  if(pEl) pEl.onchange = ()=>{ t.p = pEl.value; recalcInternal(); };
+
+  recalcInternal();
+}
+
+function renderTypeAForm(t){
+  if(t.n === undefined) t.n = "";
+  if(!Array.isArray(t.observations)) t.observations = [];
+
+  let tableHTML = "";
+  if(t.observations.length > 0){
+    let rows = "";
+    for(let i=0;i<t.observations.length;i++){
+      rows += `
+      <tr>
+        <td style="width:60px;">${i+1}</td>
+        <td><input class="obs-cell" data-obs="${i}" value="${escapeHtml(t.observations[i])}"></td>
+      </tr>`;
+    }
+
+    tableHTML = `
+      <div style="margin-top:12px;font-weight:bold;">Наблюдения:</div>
+      <table class="obs-table">
+        <tr>
+          <th style="width:60px;">№</th>
+          <th>Значение</th>
+        </tr>
+        ${rows}
+      </table>
+    `;
+  }
+
+  return `
+  <div class="group-box" style="background:#efefef;border:1px solid #c0c0c0;padding:10px;margin-bottom:10px;">
+
+    <div style="font-weight:bold;margin-bottom:8px;">Общие данные</div>
+
+    <div class="form-row">
+      <label>Условное обозначение:</label>
+      <input class="inp" autocomplete="off" id="a-symbol" value="${escapeHtml(t.symbol)}">
+
+      <label style="width:140px;">Единица измерения:</label>
+      <input class="inp" autocomplete="off" id="a-unit" style="width:120px;" value="${escapeHtml(t.unit)}">
+    </div>
+
+    <div class="form-row" style="align-items:flex-start;">
+      <label style="margin-top:6px;">Описание источника неопределенности:</label>
+      <textarea class="txt" autocomplete="off" id="a-desc">${escapeHtml(t.desc)}</textarea>
+    </div>
+
+  </div>
+
+  <div class="group-box" style="background:#efefef;border:1px solid #c0c0c0;padding:10px;">
+
+    <div style="font-weight:bold;margin-bottom:8px;">
+      Оценка стандартной неопределенности (тип A)
+    </div>
+
+    <div class="form-row">
+      <label>Количество наблюдений n:</label>
+      <input class="inp" autocomplete="off" id="a-n" style="width:80px;" value="${escapeHtml(t.n)}">
+
+      <button class="cmd-btn" id="btn-create-obs" type="button" style="width:200px;margin-bottom:0;">
+        Создать наблюдения
+      </button>
+    </div>
+    <div id="a-obs-hint" style="margin-top:8px;font-size:13px;color:#333;">
+      ${((t.observations||[]).filter(v=>String(v).trim()!=="").length>0)
+        ? ("Наблюдения введены: " + ((t.observations||[]).filter(v=>String(v).trim()!=="").length) + " шт.")
+        : "Наблюдения: нет"}
+      
+  </div>
+
+  </div>
+  `;
+}
+
+function calcTypeA_u(observations){
+  const nums = [];
+  for(const x of (observations || [])){
+    const n = parseNumberSafe(x);
+    if(n !== null) nums.push(n);
+  }
+
+  if(nums.length < 2) return null;
+
+  let sum = 0;
+  for(const n of nums) sum += n;
+  const mean = sum / nums.length;
+
+  let s2 = 0;
+  for(const n of nums){
+    const d = n - mean;
+    s2 += d*d;
+  }
+
+  const variance = s2 / (nums.length - 1);
+  const s = Math.sqrt(variance);
+  const u = s / Math.sqrt(nums.length);
+
+  return u;
+}
+
+function calcTypeA_mean(observations){
+  const nums = [];
+  for(const x of (observations || [])){
+    const n = parseNumberSafe(x);
+    if(n !== null) nums.push(n);
+  }
+
+  if(nums.length < 1) return null;
+
+  let sum = 0;
+  for(const n of nums) sum += n;
+  return sum / nums.length;
+}
+
+function renderResultsForm(r){
+
+  const fmt = (v, dec)=>{
+    const n = Number(v);
+    if(!isFinite(n)) return "";
+    return n.toFixed(dec);
+  };
+
+  const u_c = (r && r.u_c != null) ? fmt(r.u_c, 6) : "";
+  const k   = (r && r.k   != null) ? fmt(r.k, 1)   : "2.0";
+  const U   = (r && r.U   != null) ? fmt(r.U, 6)   : "";
+const Urel = (r && r.U_rel != null) ? fmt(r.U_rel, 4) : "";
+
+  return `
+  <div style="width:100%;">
+
+    <div style="text-align:center;font-weight:bold;font-size:18px;margin-top:10px;margin-bottom:10px;">
+      Результаты оценки неопределенности
+    </div>
+
+    <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+      <button class="cmd-btn" id="btn-close-results" style="width:160px;margin-bottom:0;">
+        &#10005; Закрыть вкладку
+      </button>
+    </div>
+
+        <table style="border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed;">
+
+<colgroup>
+<col style="width:90px">   <!-- Переменная -->
+<col style="width:90px">   <!-- Единица -->
+<col style="width:130px">  <!-- Значение оценки (уже) -->
+<col style="width:110px">  <!-- Интервал (уже) -->
+<col style="width:130px">  <!-- Тип неопределенности (шире) -->
+<col style="width:170px">  <!-- Распределение -->
+<col style="width:140px">  <!-- Станд. неопред -->
+<col style="width:100px">  <!-- Степени свободы -->
+<col style="width:140px">  <!-- Коэфф. чувствительности (шире) -->
+<col style="width:130px">  <!-- Вклад % -->
+</colgroup>
+<thead>
+<tr>
+<th style="border:1px solid #000;padding:6px;text-align:center;">Переменная</th>
+
+<th style="border:1px solid #000;padding:6px;text-align:center;">
+Единица<br>измерения
+</th>
+
+<th style="border:1px solid #000;padding:6px;text-align:center;">
+Значение<br>оценки
+</th>
+
+<th style="border:1px solid #000;padding:6px;text-align:center;">
+Интервал
+</th>
+
+<th style="border:1px solid #000;padding:6px;text-align:center;">
+Тип<br>неопределенности
+</th>
+
+<th style="border:1px solid #000;padding:6px;text-align:center;">
+Распределение<br>вероятностей
+</th>
+
+<th style="border:1px solid #000;padding:6px;text-align:center;">
+Стандартная<br>неопределенность
+</th>
+
+<th style="border:1px solid #000;padding:6px;text-align:center;">
+Степени<br>свободы
+</th>
+
+<th style="border:1px solid #000;padding:6px;text-align:center;">
+Коэффициент<br>чувствительности
+</th>
+
+<th style="border:1px solid #000;padding:6px;text-align:center;">
+Процентный вклад<br>неопределенности
+</th></tr>
+</thead>
+<tbody id="results-tbody"></tbody>
+</table>
+
+    <div style="margin-top:18px;display:grid;grid-template-columns:320px 140px;column-gap:10px;row-gap:10px;align-items:center;">
+      <div>Суммарная стандартная неопределенность u_s</div>
+<input class="inp" id="res-uc" style="width:140px;text-align:center;color:#1d4ed8;font-weight:bold;" value="${escapeHtml(u_c)}" readonly>
+
+      <div>Коэффициент охвата k</div>
+      <input class="inp" id="res-k" style="width:140px;text-align:center;color:#1d4ed8;font-weight:bold;" value="${escapeHtml(k)}">
+
+<div>Расширенная неопределенность U</div>
+<input class="inp" id="res-U" style="width:140px;text-align:center;color:#b00000;font-weight:bold;" value="${escapeHtml(U)}" readonly>
+
+<div>Относительная расширенная неопределенность U%</div>
+<input class="inp" id="res-Urel" style="width:140px;text-align:center;color:#1d4ed8;font-weight:bold;" value="${escapeHtml(Urel)}" readonly>
+
+<div>ФИО (расчет выполнил)</div>
+<input class="inp" id="res-fio" style="width:140px;text-align:center;color:#1d4ed8;font-weight:bold;" value="">
+
+</div>
+
+     
+    </div>
+
+  </div>
+  `;
+}
+
+function fillResultsTableFromTabs(){
+  const tb = document.getElementById("results-tbody");
+  if(!tb) return;
+
+  const rows = buildBudgetFromTabs();
+
+  let total_u2 = 0;
+  for(const it of rows){
+    const u = Number(it.u);
+    if(Number.isFinite(u)) total_u2 += u*u;
+  }
+
+  let html = "";
+  for(let i=0;i<rows.length;i++){
+    const it = rows[i];
+    const sym = (it.symbol && String(it.symbol).trim()) ? String(it.symbol).trim() : "?";
+    const typ = it.type || "";
+    const u = Number(it.u);
+    const uStr = Number.isFinite(u) ? u.toFixed(6) : "";
+    
+
+    const w = (Number.isFinite(u) && total_u2>0) ? (u*u/total_u2*100) : 0;
+    const wStr = (total_u2>0) ? w.toFixed(4) : "";
+
+    html += `
+      <tr>
+<td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(sym)}</td>
+<td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(it.unit || "")}</td>
+<td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(it.value_est || "")}</td>
+<td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(it.interval || "")}</td>
+<td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(typ)}</td>
+<td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(it.dist || "")}</td>
+<td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(uStr)}</td>
+<td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(it.nu || "")}</td>
+<td style="border:1px solid #000;padding:6px;text-align:center;">1</td>
+<td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(wStr)}</td></tr>
+`;
+  }
+
+  tb.innerHTML = html;
+}
+
+function bindResultsHandlers(t){
+    fillResultsTableFromTabs();
+  if(t && !t.results) t.results = {};
+  const inpK = document.getElementById("res-k");
+  const inpUc = document.getElementById("res-uc");
+  const inpU = document.getElementById("res-U");
+
+const inpFio = document.getElementById("res-fio");
+
+  // === расчет u_c из бюджета ===
+  const rows = buildBudgetFromTabs();
+  let total_u2 = 0;
+
+  for(const it of rows){
+    const u = Number(it.u);
+    if(Number.isFinite(u)) total_u2 += u*u;
+  }
+
+  const uc = Math.sqrt(total_u2);
+// === относительная расширенная неопределенность ===
+const X_val = getX_from_TypeA();
+  if(inpUc){
+    inpUc.value = Number.isFinite(uc) ? uc.toFixed(6) : "";
+    if(t){
+      t.results.u_c = uc;
+    }
+  }
+
+  // === расчет U сразу при открытии ===
+  const kVal = parseFloat((inpK.value || "").replace(",", "."));
+  if(Number.isFinite(uc) && Number.isFinite(kVal)){
+    const Ucalc = uc * kVal;
+let U_rel = null;
+
+if(Number.isFinite(X_val) && X_val !== 0){
+  U_rel = (Ucalc / X_val) * 100;
+}
+    inpU.value = Ucalc.toFixed(6);
+    if(t){
+      t.results.U = Ucalc;
+      t.results.k = kVal;
+      t.results.U_rel = U_rel;
+    }
+  }
+
+// === сохранение ФИО ===
+if(inpFio){
+  inpFio.addEventListener("input", ()=>{
+    if(t){
+      if(!t.results) t.results = {};
+      t.results.fio = inpFio.value;
+    }
+  });
+}
+  
+  if(!inpK || !inpUc || !inpU) return;
+
+  inpK.addEventListener("input", ()=>{
+    const uc = parseFloat((inpUc.value || "").replace(",", "."));
+    const k  = parseFloat((inpK.value  || "").replace(",", "."));
+
+    if(!isFinite(uc) || !isFinite(k)){
+      inpU.value = "";
+      return;
+    }
+
+    const U = uc * k;
+    inpU.value = U.toFixed(6);
+
+    if(t){
+      t.results.k = k;
+      t.results.U = U;
+    }
+
+    fillResultsTableFromTabs();
+  });
+}
+
+function openObsPopup(t){
+  const popup = document.getElementById("popup-obs");
+  const box = document.getElementById("popup-obs-content");
+  if(!popup || !box) return;
+
+  const n = parseInt(String(t.n ?? "").trim(), 10);
+console.log("OPEN OBS POPUP", n, t);
+  if(!n || n < 2){
+    alert("Введите корректное количество наблюдений (n ? 2)");
+    return;
+  }
+
+  if(!Array.isArray(t.observations)) t.observations = [];
+  const obs = [];
+  for(let i=0;i<n;i++){
+    obs.push((t.observations[i] === undefined) ? "" : String(t.observations[i]));
+  }
+
+  let rows = "";
+  for(let i=0;i<n;i++){
+    rows += `
+      <tr>
+        <td style="border:1px solid #a0a0a0;padding:4px;text-align:center;width:60px;">${i+1}</td>
+        <td style="border:1px solid #a0a0a0;padding:4px;">
+          <input class="inp" style="width:100%;" data-obs-popup="${i}" value="${escapeHtml(obs[i])}">
+        </td>
+      </tr>
+    `;
+  }
+
+  box.innerHTML = `
+    <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
+      <tr>
+        <th style="border:1px solid #a0a0a0;padding:4px;background:#f0f0f0;width:60px;">№</th>
+        <th style="border:1px solid #a0a0a0;padding:4px;background:#f0f0f0;">Значение</th>
+      </tr>
+      ${rows}
+    </table>
+  `;
+
+  const btnOk = document.getElementById("btn-obs-ok");
+  const btnCancel = document.getElementById("btn-obs-cancel");
+
+  if(btnCancel){
+    btnCancel.onclick = ()=>{
+      popup.style.display = "none";
+    };
+  }
+
+  if(btnOk){
+    btnOk.onclick = ()=>{
+      const vals = [];
+      box.querySelectorAll("[data-obs-popup]").forEach(inp=>{
+        const idx = parseInt(inp.getAttribute("data-obs-popup"), 10);
+        vals[idx] = inp.value;
+      });
+      t.observations = vals;
+      popup.style.display = "none";
+      renderActiveTab();
+    };
+  }
+
+  popup.style.display = "block";
+popup.style.opacity = "1";
+popup.style.transform = "translate(-50%,-50%) scale(1)";
+}
+
+function bindTypeAHandlers(t){
+  const symbolEl = document.getElementById("a-symbol");
+  const unitEl = document.getElementById("a-unit");
+  const descEl = document.getElementById("a-desc");
+  const nEl = document.getElementById("a-n");
+  const btnObsEl = document.getElementById("btn-create-obs");
+console.log("BTN OBS FOUND:", btnObsEl);
+
+  if(symbolEl) symbolEl.oninput = ()=>{ t.symbol = symbolEl.value; renderTabs(); };
+  if(unitEl) unitEl.oninput = ()=>{ t.unit = unitEl.value; };
+  if(descEl) descEl.oninput = ()=>{ t.desc = descEl.value; };
+  if(nEl) nEl.oninput = ()=>{ t.n = nEl.value; };
+
+   if(btnObsEl) btnObsEl.onclick = ()=>{
+    openObsPopup(t);
+  };
+
+  document.querySelectorAll("[data-obs]").forEach(inp=>{
+    inp.oninput = ()=>{
+      const idx = parseInt(inp.getAttribute("data-obs"), 10);
+      if(!Number.isNaN(idx) && idx >= 0 && idx < t.observations.length){
+        t.observations[idx] = inp.value;
+      }
+    };
+  });
+
+}
+
+function getX_from_TypeA(){
+
+  for(const t of tabs){
+
+    if(t.kind === "A"){
+      const mean = calcTypeA_mean(t.observations);
+      if(mean !== null) return mean;
+    }
+
+  }
+
+  return null;
+}
+
+
+function buildBudgetFromTabs(){
+  const budget = [];
+
+  for(const t of tabs){
+
+    if(t.kind === "A"){
+      const u = calcTypeA_u(t.observations);
+      if(u === null) continue;
+
+      const mean = calcTypeA_mean(t.observations);
+      const nCount = Array.isArray(t.observations) ? t.observations.length : 0;
+
+      budget.push({
+        symbol: t.symbol || "",
+        unit: t.unit || "",
+        type: "A",
+        u: u,
+        value_est: (mean === null) ? "" : String(mean.toFixed(6)),
+        interval: "-",
+        dist: "Нормальное",
+        nu: (nCount >= 2) ? String(nCount - 1) : ""
+      });
+
+      continue;
+    }
+
+    if(t.kind === "B"){
+
+      // дефолты (если после загрузки чего-то нет)
+      const dist = (t.distribution === undefined) ? "Прямоугольное" : t.distribution;
+      const mode = (t.intervalMode === undefined) ? "center" : t.intervalMode;
+      const p = (t.p === undefined) ? "0.9545" : t.p;
+
+      // a для расчёта
+      let aForCalc = String(t.a ?? "").trim();
+      if(mode === "bounds"){
+        const a2 = calcTypeB_a_fromBounds(t.low, t.high);
+        aForCalc = (a2 === null) ? "" : String(a2);
+      }
+
+      // u считаем тут (не берём t.u)
+      const uCalc = calcTypeB_u(dist, aForCalc, p);
+      if(uCalc === null) continue;
+
+      // Значение оценки
+      let value_est = "";
+      if(mode === "bounds"){
+        const L = String(t.low ?? "").trim();
+        const H = String(t.high ?? "").trim();
+        value_est = (L || H) ? (L + " … " + H) : "";
+      }else{
+        value_est = String(t.x0 ?? "").trim();
+      }
+
+      // Интервал
+      let interval = "";
+      if(mode === "bounds"){
+        const mid = calcTypeB_x0_fromBounds(t.low, t.high);
+        interval = (mid === null) ? "" : String(mid.toFixed(6));
+      }else{
+        interval = String(t.a ?? "").trim();
+      }
+
+      budget.push({
+        symbol: t.symbol || "",
+        unit: t.unit || "",
+        type: "B",
+        u: uCalc,
+        value_est: value_est,
+        interval: interval,
+        dist: dist || "",
+        nu: "\u221e"
+      });
+
+      continue;
+    }
+  }
+
+
+  return budget;
+}
+
+function build_sources_pages_js(){
+
+let html="";
+
+for(const t of tabs){
+
+if(!(t.kind==="A"||t.kind==="B")) continue;
+
+const sym = escapeHtml(t.symbol||"");
+const type = t.kind;
+
+let formulaBlock="";
+
+if(type==="A"){
+formulaBlock = `
+<div style="border:1px solid #cfcfcf;border-radius:12px;margin-top:10px;">
+<div style="background:#dcdcdc;padding:6px 10px;font-weight:bold;">
+Формула расчета
+</div>
+<div style="padding:14px;text-align:center;">
+$$ u_A = \\sqrt{\\frac{1}{n(n-1)} \\sum_{i=1}^{n}(x_i-\\bar{x})^2} $$
+</div>
+</div>`;
+}
+
+if(type==="B"){
+formulaBlock = `
+<div style="border:1px solid #cfcfcf;border-radius:12px;margin-top:10px;">
+<div style="background:#dcdcdc;padding:6px 10px;font-weight:bold;">
+Формула расчета
+</div>
+<div style="padding:14px;text-align:center;">
+$$ u_B = \\frac{a}{k} $$
+</div>
+</div>`;
+}
+
+html += `
+<div class="page">
+
+<h1>Источник стандартной неопределенности (тип ${type})</h1>
+
+<div style="border:1px solid #cfcfcf;border-radius:12px;margin-top:10px;">
+<div style="background:#dcdcdc;padding:9px 16px;font-weight:bold;border-bottom:1px solid #bfbfbf;">
+Параметры источника
+</div>
+
+<div style="padding:10px 14px;">
+
+<p><b>Переменная:</b> ${sym}</p>
+<p><b>Тип:</b> ${type}</p>
+
+${formulaBlock}
+
+<div style="margin-top:12px;">
+
+</div>
+
+</div>
+</div>
+
+</div>
+`;
+}
+
+return html;
+}
+
+function build_html_report_v2_js(){
+let __pageIndex = 0;
+
+function pageStart(cls=""){
+  __pageIndex++;
+  return '<div class="page '+cls+'">';
+}
+
+const rows = buildBudgetFromTabs();
+
+const tRes = tabs.find(t=>t.kind==="R");
+const results = (tRes && tRes.results) ? tRes.results : {};
+
+const fmt = (v,n)=>Number.isFinite(Number(v))?Number(v).toFixed(n):"";
+
+let budgetRowsHTML="";
+let total_u2=0;
+
+for(const it of rows){
+const u=Number(it.u);
+if(Number.isFinite(u)) total_u2+=u*u;
+}
+
+for(const it of rows){
+
+const u = Number(it.u);
+const w = (Number.isFinite(u) && total_u2>0)
+  ? (u*u/total_u2*100).toFixed(2)+" %"
+  : "";
+
+budgetRowsHTML+=`
+<tr>
+<td>${it.symbol||""}</td>
+<td>${it.unit||""}</td>
+<td>${it.value_est||""}</td>
+<td>${fmt(it.interval,3)}</td>
+<td>${it.type||""}</td>
+<td>${it.dist||""}</td>
+<td>${fmt(it.u,3)}</td>
+<td>${it.nu||""}</td>
+<td>1</td>
+<td>${w}</td>
+</tr>`;
+}
+
+
+
+const symbols = rows
+  .map(r => String(r.symbol || "").trim())
+  .filter(s => s.length > 0);
+
+let modelFormula="";
+let modelFormulaHTML="";
+let descHTML="";
+
+if(symbols.length){
+modelFormula="u_c = \\sqrt{"+symbols.map(s=>"{"+s+"}^2").join(" + ")+"}";
+}
+
+if(modelFormula){
+modelFormulaHTML = '<div class="math-model">$$ '+modelFormula+' $$</div>';
+}
+
+for(const t of tabs){
+if(t.kind==="A"||t.kind==="B"){
+descHTML += '<h3>'+(t.symbol||"")+'</h3><p>'+escapeHtml(t.desc||"")+'</p>';
+}
+}
+
+const html=`
+<html>
+
+<head>
+<meta charset="utf-8">
+
+
+
+<style>
+
+
+
+.subhead{
+background:#e3e3e3 !important;
+border-bottom:1px solid #bfbfbf !important;
+font-size:12pt !important;
+font-weight:bold !important;
+padding:8px 14px !important;
+}
+@page{size:A4 portrait;margin:15mm;}
+
+
+
+body{font-family:"Times New Roman";font-size:9.5pt;}
+html{
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page{
+page-break-after:always;
+}
+
+.page:last-child{
+page-break-after:auto;
+}
+
+
+table{border-collapse:collapse;width:100%;}
+th,td{border:1px solid #000;padding:4px;text-align:center;}
+.vertical{
+writing-mode:vertical-rl;
+transform:rotate(180deg);
+white-space:nowrap;
+padding:6px 2px;
+}
+
+h1{text-align:center;font-size:16pt;}
+
+
+
+
+
+/* === SCALE PRO DESKTOP MATH === */
+
+mjx-container{
+margin:0 !important;
+padding:0 !important;
+}
+
+.mjx-chtml{
+font-family:"Times New Roman" !important;
+font-size:100% !important;
+line-height:1.0 !important;
+}
+
+.math-model{
+margin-top:4px;
+margin-bottom:4px;
+text-align:center;
+}
+
+.subhead{
+background:#dcdcdc;
+padding:8px 14px;
+font-weight:bold;
+border-bottom:1px solid #bfbfbf;
+}
+
+</style>
+</head>
+<body>
+
+${pageStart()}
+
+<div style="text-align:center;">
+<h1 style="font-size:15pt;margin:0;">
+Отчет об оценке неопределенности измерений №____
+</h1>
+</div>
+
+<div style="border:1px solid #cfcfcf;border-radius:12px;overflow:hidden;margin-top:10px;">
+<div style="background:#dcdcdc;padding:10px 16px;font-weight:bold;font-size:13pt;">
+Описание оценки и метода оценки неопределенности
+</div>
+
+<div style="padding:10px 16px;text-align:justify;font-size:14pt;line-height:1.15;font-style:italic;">
+
+<p style="margin:0;text-indent:1.25cm;">
+Оценка неопределенности результата измерения выполнена в соответствии с международным руководством
+JCGM 100:2008 (Evaluation of measurement data - Guide to the expression of uncertainty in measurement (GUM)).
+</p>
+
+<p style="margin:6px 0 0 0;text-indent:1.25cm;">
+При выполнении оценки также применены положения РИ 03-07.13 СМ
+«Выражение и оценивание неопределенности результатов измерения», а также требования
+СТ РК 2.184-2010 «Оценка неопределенности при калибровке и поверке средств измерений».
+</p>
+
+<p style="margin:6px 0 0 0;text-indent:1.25cm;">
+Оценка неопределенности выполнена путем идентификации источников неопределенности,
+количественной оценки стандартных неопределенностей методами типа A и типа B.
+</p>
+
+</div>
+</div>
+
+<div style="border:1px solid #cfcfcf;border-radius:12px;overflow:hidden;margin-top:10px;">
+<div style="background:#dcdcdc;padding:10px 16px;font-weight:bold;font-size:13pt;">
+Описание математической модели измерения
+</div>
+
+<div style="padding:10px 16px;text-align:justify;font-size:14pt;line-height:1.15;font-style:italic;">
+<p style="margin:0;text-indent:1.25cm;">
+Суммарная стандартная неопределенность результата измерения определяется путем объединения стандартных неопределенностей входных величин методом корневой суммы квадратов при условии отсутствия корреляции между входными величинами и принятии коэффициентов чувствительности равными единице.
+</p>
+</div>
+</div>
+
+<div style="border:1px solid #cfcfcf;border-radius:12px;overflow:hidden;margin-top:10px;">
+<div style="background:#dcdcdc;padding:10px 16px;font-weight:bold;font-size:13pt;">
+Математическая модель измерения
+</div>
+
+<div style="padding:10px 16px;text-align:justify;font-size:14pt;line-height:1.15;font-style:italic;">
+
+<div class="math-model">
+$$ u_c = \\sqrt{\\sum_{i=1}^{\\mathrm{n}} u_i^2} $$
+</div>
+
+<p style="margin-top:6px;">где:</p>
+<p>u_c — суммарная стандартная неопределённость результата измерения</p>
+<p>u_i — стандартная неопределённость i-го источника неопределённости</p>
+<p>n — количество источников неопределённости</p>
+
+${modelFormulaHTML}
+
+</div>
+</div>
+</div>
+</div>
+
+${tabs.filter(t=>t.kind==="A").map(t=>`
+${pageStart()}
+
+<h1>Источник стандартной неопределенности (тип A)</h1>
+
+<div style="border:1px solid #bfbfbf;border-radius:14px;margin-top:8px;background:#ffffff;overflow:hidden;">
+
+<div style="background:#dcdcdc;padding:8px 14px;font-weight:bold;border-bottom:1px solid #bfbfbf;font-size:12pt;">
+Параметры источника
+</div>
+
+<div style="padding:12px 16px;font-size:12pt;">
+
+<div style="display:flex;gap:20px;align-items:flex-start;">
+
+<div style="flex:1;">
+
+<div style="display:grid;grid-template-columns:220px 140px;row-gap:6px;column-gap:30px;line-height:1.35;">
+
+<div><b>Переменная:</b></div>
+<div style="font-style:italic;">${escapeHtml(t.symbol||"")}</div>
+
+<div><b>Тип:</b></div>
+<div style="font-style:italic;">A</div>
+
+<div><b>Распределение:</b></div>
+<div style="font-style:italic;">Нормальное</div>
+
+<div><b>Значение оценки:</b></div>
+<div style="font-style:italic;">
+${
+(()=>{
+const m = calcTypeA_mean(t.observations);
+return (m===null)?"":m.toFixed(3)+" Ом";
+})()
+}
+</div>
+
+<div><b>Стандартная неопределенность:</b></div>
+<div style="font-style:italic;">
+${
+(()=>{
+const u = calcTypeA_u(t.observations);
+return (u===null)?"":u.toFixed(3)+" Ом";
+})()
+}
+</div>
+
+</div>
+
+<div style="border:1px solid #cfcfcf;border-radius:12px;margin-top:10px;background:#ffffff;overflow:hidden;max-width:420px;">
+<div style="background:#dcdcdc;padding:8px 14px;font-weight:bold;border-bottom:1px solid #bfbfbf;font-size:12pt;">
+Формула расчета
+</div>
+<div style="padding:14px;text-align:center;background:#ffffff;">
+$$ u_A = \\sqrt{\\frac{1}{n(n-1)} \\sum_{i=1}^{n}(x_i-\\bar{x})^2} $$
+</div>
+</div>
+
+<div style="margin-top:8px;">
+<b>Описание источника</b>
+<p style="text-align:justify;font-style:italic;line-height:1.15;">
+${escapeHtml(t.desc||"")}
+</p>
+</div>
+
+</div>
+
+<div style="
+width:260px;
+border:1px solid #bfbfbf;
+border-radius:14px;
+overflow:hidden;
+background:#ffffff;
+">
+
+<div style="background:#dcdcdc;padding:8px 14px;font-weight:bold;text-align:center;font-size:12pt;">
+Результаты наблюдений
+</div>
+
+<table style="border-collapse:collapse;width:100%;font-size:11pt;">
+<tr><th style="border:1px solid #000;">№</th><th style="border:1px solid #000;">Значение</th></tr>
+
+${(t.observations||[]).map((v,i)=>`
+<tr>
+<td style="border:1px solid #000;">${i+1}</td>
+<td style="border:1px solid #000;">${escapeHtml(v||"")}</td>
+</tr>
+`).join("")}
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+`).join("")}
+
+${tabs.filter(t=>t.kind==="B").map(t=>`
+
+${pageStart()}
+<h1>Источник стандартной неопределенности (тип B)</h1>
+
+<div style="border:1px solid #bfbfbf;border-radius:14px;margin-top:8px;background:#ffffff;overflow:hidden;">
+
+<div style="background:#dcdcdc;padding:8px 14px;font-weight:bold;border-bottom:1px solid #bfbfbf;font-size:12pt;">
+Параметры источника
+</div>
+
+<div style="padding:12px 16px;font-size:12pt;">
+
+<div style="display:grid;grid-template-columns:220px 220px;row-gap:6px;column-gap:30px;line-height:1.35;">
+
+<div><b>Переменная:</b></div>
+<div style="font-style:italic;">${escapeHtml(t.symbol||"")}</div>
+
+<div><b>Тип:</b></div>
+<div style="font-style:italic;">B</div>
+
+<div><b>Распределение:</b></div>
+<div style="font-style:italic;">${escapeHtml(t.distribution||"")}</div>
+
+<div><b>Полуширина интервала a:</b></div>
+<div style="font-style:italic;">${escapeHtml(t.a||"")}</div>
+
+<div><b>Стандартная неопределенность:</b></div>
+<div style="font-style:italic;">${escapeHtml(t.u||"")}</div>
+
+</div>
+
+<div style="border:1px solid #cfcfcf;border-radius:12px;margin-top:10px;background:#ffffff;overflow:hidden;max-width:420px;">
+<div style="background:#dcdcdc;padding:8px 14px;font-weight:bold;border-bottom:1px solid #bfbfbf;font-size:12pt;">
+Формула расчета
+</div>
+<div style="padding:14px;text-align:center;background:#ffffff;">
+$$ u_B = \\frac{a}{k} $$
+</div>
+</div>
+
+<div style="margin-top:8px;">
+<b>Описание источника</b>
+<p style="text-align:justify;font-style:italic;line-height:1.15;">
+${escapeHtml(t.desc||"")}
+</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+`).join("")}
+
+${(()=>{
+const syms = rows
+  .map(r=>String(r.symbol||"").trim())
+  .filter(s=>s.length>0);
+
+if(!syms.length) return "";
+
+let head = `<tr><th></th>`;
+for(const s of syms) head += `<th>${escapeHtml(s)}</th>`;
+head += `</tr>`;
+
+let body = "";
+for(let i=0;i<syms.length;i++){
+  body += `<tr><th>${escapeHtml(syms[i])}</th>`;
+  for(let j=0;j<syms.length;j++){
+    body += `<td>${i===j?"1":"0"}</td>`;
+  }
+  body += `</tr>`;
+}
+
+return `
+
+${pageStart()}
+<h1>Матрица корреляции источников неопределенности</h1>
+
+<div style="border:1px solid #cfcfcf;border-radius:12px;overflow:hidden;margin-top:10px;">
+
+<div style="background:#dcdcdc;padding:10px 16px;font-weight:bold;font-size:13pt;">
+Описание корреляции
+</div>
+
+<div style="padding:10px 16px;text-align:justify;font-size:14pt;line-height:1.15;font-style:italic;">
+<p style="margin:0;text-indent:1.25cm;">
+Корреляция между различными источниками неопределенности рассмотрена.
+В расчете принято допущение об отсутствии корреляции между входными величинами (ρij = 0 при i ≠ j).
+</p>
+</div>
+
+<div style="padding:10px 16px;text-align:center;">
+<table style="margin:auto;border-collapse:collapse;">
+${head}
+${body}
+</table>
+</div>
+
+</div>
+
+</div>
+`;
+})()}
+
+${pageStart("landscape")}
+
+<h1>Бюджет неопределенности</h1>
+
+<div style="border:1px solid #cfcfcf;border-radius:12px;overflow:hidden;margin-top:10px;">
+
+<div class="subhead">
+Бюджет неопределенности
+</div>
+
+<div style="padding:12px 14px;">
+
+<table style="border-collapse:collapse;width:100%;font-size:11pt;">
+
+<tr>
+<th class="vertical">Переменная</th>
+<th class="vertical">Единица<br>измерения</th>
+<th class="vertical">Значение<br>оценки</th>
+<th class="vertical">Интервал</th>
+<th class="vertical">Тип<br>неопределенности</th>
+<th class="vertical">Распределение<br>вероятностей</th>
+<th class="vertical">Стандартная<br>неопределенность</th>
+<th class="vertical">Степени<br>свободы</th>
+<th class="vertical">Коэффициент<br>чувствительности</th>
+<th class="vertical">Процентный вклад<br>неопределенности</th>
+</tr>
+
+${budgetRowsHTML}
+
+</table>
+
+</div>
+
+</div>
+
+<div style="margin-top:18px;font-size:12pt;line-height:1.6;">
+
+<p>
+<b>Суммарная стандартная неопределенность:</b><br>
+u<sub>c</sub> = ${fmt(results.u_c,3)} Ом
+</p>
+
+<p>
+<b>Расширенная неопределенность:</b><br>
+U = k · u<sub>c</sub> = ${fmt(results.k,2)} · ${fmt(results.u_c,3)} = ${fmt(results.U,2)} Ом
+</p>
+
+<p>
+<b>Результат:</b><br>
+U = ± ${fmt(results.U,2)} Ом (k = ${fmt(results.k,2)}; p = 95 %)
+
+<p>
+<b>Относительная расширенная неопределенность:</b><br>
+U<sub>rel</sub> = ${
+  Number.isFinite(Number(results.U_rel))
+    ? "± " + fmt(results.U_rel,2) + " %"
+    : ""
+}
+</p>
+
+</p>
+
+<div style="margin-top:28px;font-size:12pt;">
+Расчет произвел: ${
+(results.fio && String(results.fio).trim())
+? escapeHtml(results.fio)
+: "________________"
+}
+<br>
+«____» ______________ 20____ г.
+</div>
+
+</div>
+
+</div>
+
+${(()=>{
+
+const rowsLocal = rows.slice();
+
+let total = 0;
+for(const r of rowsLocal){
+  const u = Number(r.u);
+  if(Number.isFinite(u)) total += u*u;
+}
+
+if(!total) return "";
+
+const pareto = rowsLocal.map(r=>{
+  const u = Number(r.u);
+  const w = (Number.isFinite(u) && total>0) ? (u*u/total*100) : 0;
+  return {
+    symbol: String(r.symbol||""),
+    w: w
+  };
+})
+.filter(x=>x.symbol)
+.sort((a,b)=>b.w-a.w);
+
+
+// ===== ПАРАМЕТРЫ ГРАФИКА =====
+const W = 660;
+const H = 320;
+const marginLeft = 60;
+const marginBottom = 50;
+const chartW = W - marginLeft - 20;
+const chartH = H - 40 - marginBottom;
+
+const barW = chartW / pareto.length * 0.8;
+
+let svg = "";
+const COLORS = [
+"#5b7ea4",
+"#7fb36b",
+"#f08c2b",
+"#a4789a",
+"#74a7a4",
+"#c45a5a",
+"#8e9cc7",
+"#c1a36f"
+];
+
+// --- сетка 0..100 ---
+for(let i=0;i<=10;i++){
+  const y = 20 + chartH - (chartH/10)*i;
+  const val = i*10;
+
+  svg += `
+  <line x1="${marginLeft}" y1="${y}" x2="${marginLeft+chartW}" y2="${y}"
+        stroke="#999" stroke-dasharray="3,3" stroke-width="0.6"/>
+  <text x="${marginLeft-8}" y="${y+3}" font-size="10" text-anchor="end">${val}</text>
+  `;
+}
+
+// --- столбцы ---
+for(let i=0;i<pareto.length;i++){
+
+  const p = pareto[i];
+
+  const x = marginLeft + (chartW/pareto.length)*i + (chartW/pareto.length-barW)/2;
+  const h = chartH*(p.w/100);
+  const y = 20 + chartH - h;
+
+  svg += `
+  <rect x="${x}" y="${y}" width="${barW}" height="${h}"
+        fill="${COLORS[i % COLORS.length]}" stroke="#000" stroke-width="0.8"/>
+
+  <text x="${x+barW/2}" y="${y-4}" font-size="11" text-anchor="middle">
+    ${p.w.toFixed(1)} %
+  </text>
+
+  <text x="${x+barW/2}" y="${20+chartH+16}" font-size="11" text-anchor="middle">
+    ${escapeHtml(p.symbol)}
+  </text>
+  `;
+}
+
+// --- оси ---
+svg += `
+<line x1="${marginLeft}" y1="20" x2="${marginLeft}" y2="${20+chartH}" stroke="#000"/>
+<line x1="${marginLeft}" y1="${20+chartH}" x2="${marginLeft+chartW}" y2="${20+chartH}" stroke="#000"/>
+`;
+
+return `
+
+${pageStart()}
+<h1>Диаграмма Парето</h1>
+
+<div style="border:1px solid #cfcfcf;border-radius:12px;overflow:hidden;margin-top:10px;">
+
+<div style="background:#dcdcdc;padding:10px 16px;font-weight:bold;font-size:13pt;text-align:center;">
+Вклады источников неопределенности в суммарную стандартную неопределенность (по u²), %
+</div>
+
+<div style="padding:14px 18px;text-align:center;">
+
+<svg width="${W}" height="${H}">
+${svg}
+</svg>
+
+</div>
+
+</div>
+
+</div>
+`;
+
+})()}
+
+
+
+
+</body>
+</html>`;
+
+return html;
+}
+
+
+
+async function doCalcFromUI(){
+  const payload={
+    k:2,
+    X:123,
+    fio:"test",
+    U_rel_enabled:true,
+    budget: buildBudgetFromTabs()
+  };
+
+  try{
+    const data=await apiCalc(payload);
+
+    // === ищем существующую вкладку результатов ===
+    let resTab = null;
+    for(const tt of tabs){
+      if(tt && tt.kind === "R"){
+        resTab = tt;
+        break;
+      }
+    }
+
+    if(resTab){
+      // обновляем
+      resTab.results = data;
+      setActiveTab(resTab.id);
+
+const btnPdf = document.getElementById("btn-pdf");
+if(btnPdf) btnPdf.style.display = "block";
+
+const btnPareto = document.getElementById("btn-pareto");
+if(btnPareto) btnPareto.style.display = "block";
+
+
+      renderActiveTab();
+    }else{
+      // создаём первую
+      tabCounter += 1;
+      const id = "tab_" + tabCounter;
+
+      const tab = {
+        id,
+        kind: "R",
+        title: "Результаты",
+        symbol: "Результаты",
+        results: data
+      };
+
+      tabs.push(tab);
+      setActiveTab(id);
+
+const btnPdf = document.getElementById("btn-pdf");
+if(btnPdf) btnPdf.style.display = "block";
+
+const btnPareto = document.getElementById("btn-pareto");
+if(btnPareto) btnPareto.style.display = "block";
+    }
+
+    return;
+
+  }catch(err){
+    alert("Ошибка запроса");
+  }
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==="F9"){
+    e.preventDefault();
+    doCalcFromUI();
+  }
+});
+
+
+const btnCalc = document.getElementById("btn-calc");
+if(btnCalc){
+  btnCalc.onclick=function(){
+    doCalcFromUI();
+  };
+}
+
+
+document.getElementById("btn-add").onclick=function(){
+  document.body.classList.add("modal-open");
+  const p=document.getElementById("popup-type");
+  p.style.display="block";
+  requestAnimationFrame(()=>{
+    p.style.opacity="1";
+    p.style.transform="translate(-50%,-50%) scale(1)";
+  });
+};
+
+document.getElementById("btn-pdf").onclick=function(){
+
+  const html = build_html_report_v2_js();
+
+  const w = window.open("");
+  w.document.open();
+  w.document.write(html);
+  w.document.close();
+
+  const mj = w.document.createElement("script");
+  mj.src = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js";
+  w.document.head.appendChild(mj);
+
+  w.focus();
+};
+
+document.getElementById("btn-pareto").onclick=function(){
+
+const rows = buildBudgetFromTabs();
+
+let total = 0;
+for(const r of rows){
+  const u = Number(r.u);
+  if(Number.isFinite(u)) total += u*u;
+}
+
+if(!total){
+  alert("Нет данных для диаграммы");
+  return;
+}
+
+const pareto = rows.map(r=>{
+  const u = Number(r.u);
+  const w = (Number.isFinite(u)&&total>0)?(u*u/total*100):0;
+  return {symbol:String(r.symbol||""), w:w};
+})
+.filter(x=>x.symbol)
+.sort((a,b)=>b.w-a.w);
+
+const W = 720;
+const H = 380;
+const marginLeft = 60;
+const chartW = W - marginLeft - 20;
+const chartH = H - 40 - 50;
+const barW = chartW / pareto.length * 0.8;
+
+const COLORS=[
+"#5b7ea4",
+"#7fb36b",
+"#f08c2b",
+"#a4789a",
+"#74a7a4",
+"#c45a5a",
+"#8e9cc7",
+"#c1a36f"
+];
+
+let svg="";
+
+for(let i=0;i<=10;i++){
+  const y = 20 + chartH - (chartH/10)*i;
+  const val=i*10;
+  svg+=`<line x1="${marginLeft}" y1="${y}" x2="${marginLeft+chartW}" y2="${y}"
+stroke="#999" stroke-dasharray="3,3" stroke-width="0.6"/>
+<text x="${marginLeft-8}" y="${y+3}" font-size="10" text-anchor="end">${val}</text>`;
+}
+
+for(let i=0;i<pareto.length;i++){
+const p=pareto[i];
+const x = marginLeft + (chartW/pareto.length)*i + (chartW/pareto.length-barW)/2;
+const h = chartH*(p.w/100);
+const y = 20 + chartH - h;
+
+svg+=`
+<rect x="${x}" y="${y}" width="${barW}" height="${h}"
+fill="${COLORS[i%COLORS.length]}" stroke="#000"/>
+<text x="${x+barW/2}" y="${y-4}" font-size="11" text-anchor="middle">
+${p.w.toFixed(1)} %
+</text>
+<text x="${x+barW/2}" y="${20+chartH+16}" font-size="11" text-anchor="middle">
+${escapeHtml(p.symbol)}
+</text>`;
+}
+
+svg+=`
+<line x1="${marginLeft}" y1="20" x2="${marginLeft}" y2="${20+chartH}" stroke="#000"/>
+<line x1="${marginLeft}" y1="${20+chartH}" x2="${marginLeft+chartW}" y2="${20+chartH}" stroke="#000"/>`;
+
+const html=`
+<html>
+<head>
+<meta charset="utf-8">
+
+<style>
+
+/* отключаем PDF-логику */
+.page::after{content:none !important;}
+.page{page-break-after:auto !important;}
+
+body{
+margin:0;
+font-family:Segoe UI, Arial;
+background:#f4f6fb;
+}
+
+</style>
+
+</head>
+
+<body style="text-align:center;padding:20px;">
+
+<h2>Диаграмма Парето</h2>
+<svg width="${W}" height="${H}">${svg}</svg>
+</body>
+</html>`;
+
+const w = window.open("", "", "width=1200,height=700");
+w.document.open();
+w.document.write(html);
+w.document.close();
+
+};
+
+
+
+
+function downloadTextFile(filename, text){
+  const blob = new Blob([text], {type:"application/json;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  URL.revokeObjectURL(url);
+}
+
+function makeProjectPayload(){
+  return {
+    version: 1,
+    saved_at: new Date().toISOString(),
+    tabCounter: tabCounter,
+    activeTabId: activeTabId,
+    tabs: tabs
+  };
+}
+
+function normalizeTabsAfterLoad(){
+  for(const t of tabs){
+    if(!t || typeof t !== "object") continue;
+
+    if(t.kind === "A"){
+      if(!Array.isArray(t.observations)) t.observations = [];
+      if(t.n === undefined) t.n = "";
+    }
+
+    if(t.kind === "B"){
+      if(t.distribution === undefined) t.distribution = "Прямоугольное";
+      if(t.intervalMode === undefined) t.intervalMode = "center";
+      if(t.p === undefined) t.p = "0.9545";
+
+      if(t.x0 === undefined) t.x0 = "";
+      if(t.a === undefined) t.a = "";
+      if(t.low === undefined) t.low = "";
+      if(t.high === undefined) t.high = "";
+
+      let aForCalc = t.a;
+
+      if(t.intervalMode === "bounds"){
+        const a2 = calcTypeB_a_fromBounds(t.low, t.high);
+        aForCalc = (a2 === null) ? "" : String(a2);
+
+        const x02 = calcTypeB_x0_fromBounds(t.low, t.high);
+        if(x02 !== null) t.x0 = String(x02);
+      }
+
+      const div = calcTypeBDivider(t.distribution, t.p);
+      t.divider = Number.isFinite(div) ? String(div.toFixed(6)) : "";
+
+      const u = calcTypeB_u(t.distribution, aForCalc, t.p);
+      t.u = (u === null) ? "" : String(u.toFixed(6));
+    }
+  }
+}
+
+
+function loadProjectPayload(obj){
+  if(!obj || typeof obj !== "object") throw new Error("bad json");
+  if(!Array.isArray(obj.tabs)) throw new Error("no tabs array");
+
+  tabs = obj.tabs;
+  tabCounter = Number.isFinite(Number(obj.tabCounter)) ? Number(obj.tabCounter) : tabs.length;
+normalizeTabsAfterLoad();
+
+  // восстановим активную вкладку
+  activeTabId = (obj.activeTabId && tabs.some(t=>t.id===obj.activeTabId))
+    ? obj.activeTabId
+    : (tabs.length ? tabs[0].id : null);
+
+  renderTabs();
+  renderActiveTab();
+}
+
+document.getElementById("btn-save").onclick=function(){
+  try{
+    const payload = makeProjectPayload();
+    const text = JSON.stringify(payload, null, 2);
+    downloadTextFile("ScalePro_project.json", text);
+  }catch(e){
+    alert("Ошибка сохранения проекта");
+  }
+};
+
+document.getElementById("btn-open").onclick=function(){
+  const inp = document.getElementById("file-open");
+  if(!inp){
+    alert("Не найден file-open");
+    return;
+  }
+  inp.value = "";
+  inp.click();
+};
+
+const fileOpenEl = document.getElementById("file-open");
+if(fileOpenEl){
+  fileOpenEl.addEventListener("change", function(){
+    const f = this.files && this.files[0];
+    if(!f) return;
+
+    const reader = new FileReader();
+    reader.onload = function(){
+      try{
+        const obj = JSON.parse(String(reader.result || ""));
+        loadProjectPayload(obj);
+      }catch(e){
+        alert("Ошибка открытия проекта");
+      }
+    };
+    reader.readAsText(f, "utf-8");
+  });
+ }
+
+document.getElementById("btn-type-a").onclick=function(){
+const p=document.getElementById("popup-type");
+p.style.opacity="0";
+p.style.transform="translate(-50%,-48%) scale(.96)";
+setTimeout(()=>{p.style.display="none";},120);
+document.body.classList.remove("modal-open");
+createTypeATab();
+};
+
+document.getElementById("btn-type-b").onclick=function(){
+const p=document.getElementById("popup-type");
+p.style.opacity="0";
+p.style.transform="translate(-50%,-48%) scale(.96)";
+setTimeout(()=>{p.style.display="none";},120);
+document.body.classList.remove("modal-open");
+createTypeBTab();
+};
+
+document.addEventListener("keydown", function(e){
+
+
+
+  if(e.key !== "Escape") return;
+
+  const pType = document.getElementById("popup-type");
+  const pObs  = document.getElementById("popup-obs");
+
+  if(pType && pType.style.display === "block"){
+    pType.style.display = "none";
+  }
+
+  if(pObs && pObs.style.display === "block"){
+    pObs.style.display = "none";
+  }
+
+});
+
+document.addEventListener("mousedown", function(e){
+
+  const pType = document.getElementById("popup-type");
+  const pObs  = document.getElementById("popup-obs");
+
+  if(pType && pType.style.display === "block"){
+    if(!pType.contains(e.target)){
+      pType.style.display = "none";
+      document.body.classList.remove("modal-open");
+    }
+  }
+
+  if(pObs && pObs.style.display === "block"){
+    if(!pObs.contains(e.target)){
+      pObs.style.display = "none";
+      document.body.classList.remove("modal-open");
+    }
+  }
+
+});
+console.log("SCRIPT LOADED OK");
+</script>
+</body>
+</html>
