@@ -575,15 +575,12 @@ body.modal-open{
 
 <script>
 console.log("JS START");
-const API_URL="http://127.0.0.1:8010/api/calc";
 
+// --- STATIC MODE ---
+// backend отключён, расчёты выполняются локально
 async function apiCalc(payload){
-  const r=await fetch(API_URL,{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(payload)
-  });
-  return await r.json();
+  console.log("Static mode: apiCalc disabled, using local calculations");
+  return null;
 }
 
 let tabs = [];
