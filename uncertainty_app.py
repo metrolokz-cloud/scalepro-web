@@ -1,15 +1,10 @@
-﻿import tkinter as tk
-from tkinter import PhotoImage
-from tkinter import ttk
-from tkinter import messagebox
-import math
+﻿import math
 import json
 import copy
 import traceback
 
 
 
-from tkinter import filedialog
 
 from datetime import datetime
 
