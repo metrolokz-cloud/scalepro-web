@@ -2838,10 +2838,6 @@ def clear_error(widget):
 
 LICENSE_OK = False
 
-if not simple_license_gate():
-    raise SystemExit
-
-
 
 if __name__ == "__main__":
     root = tk.Tk()
@@ -3661,4 +3657,5 @@ if __name__ == "__main__":
         except:
             pass
         raise
+
 
