@@ -485,6 +485,10 @@ body.modal-open{
   <div id="left-panel">
   <div class="panel-title">Команды</div>
 
+<button class="cmd-btn" id="btn-new">
+  Новый проект
+</button>
+
   <button class="cmd-btn" id="btn-add">
     Добавить неопределенность
   </button>
@@ -600,6 +604,7 @@ function setActiveTab(id){
   activeTabId = id;
   renderTabs();
   renderActiveTab();
+  autoSaveProject();
 }
 
 function closeTab(id){
@@ -658,6 +663,8 @@ function renderActiveTab(){
   const t = tabs.find(x => x.id === activeTabId);
   if(!t){
     box.innerHTML = "";
+
+autoSaveProject();
     return;
   }
 
@@ -759,7 +766,7 @@ function calcTypeBDivider(distribution, p){
   if(distribution === "Треугольное") return Math.sqrt(6);
   if(distribution === "U-образное") return Math.sqrt(2);
 
-  if(distribution === "Трапециевидное"){
+  if(distribution === "Трапецеидальное"){
     const beta = 0.5;
     return Math.sqrt(6 / (1 + beta*beta));
   }
@@ -840,7 +847,7 @@ function renderTypeBForm(t){
         <option ${t.distribution==="Нормальное"?"selected":""}>Нормальное</option>
         <option ${t.distribution==="Прямоугольное"?"selected":""}>Прямоугольное</option>
         <option ${t.distribution==="Треугольное"?"selected":""}>Треугольное</option>
-        <option ${t.distribution==="Трапециевидное"?"selected":""}>Трапециевидное</option>
+        <option ${t.distribution==="Трапецеидальное"?"selected":""}>Трапецеидальное</option>
         <option ${t.distribution==="U-образное"?"selected":""}>U-образное</option>
       </select>
     </div>
@@ -1213,14 +1220,24 @@ function fillResultsTableFromTabs(){
     
 
     const w = (Number.isFinite(u) && total_u2>0) ? (u*u/total_u2*100) : 0;
-    const wStr = (total_u2>0) ? w.toFixed(4) : "";
+    const wStr = (total_u2>0) ? (w.toFixed(2) + " %") : "";
 
     html += `
       <tr>
 <td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(sym)}</td>
 <td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(it.unit || "")}</td>
 <td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(it.value_est || "")}</td>
-<td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(it.interval || "")}</td>
+<td style="border:1px solid #000;padding:6px;text-align:center;">
+${
+(()=>{
+  const num = parseNumberSafe(it.interval);
+  if(num !== null){
+    return num.toFixed(6);
+  }
+  return escapeHtml(it.interval || "");
+})()
+}
+</td>
 <td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(typ)}</td>
 <td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(it.dist || "")}</td>
 <td style="border:1px solid #000;padding:6px;text-align:center;">${escapeHtml(uStr)}</td>
@@ -1476,13 +1493,21 @@ function buildBudgetFromTabs(){
       }
 
       // Интервал
-      let interval = "";
-      if(mode === "bounds"){
-        const mid = calcTypeB_x0_fromBounds(t.low, t.high);
-        interval = (mid === null) ? "" : String(mid.toFixed(6));
-      }else{
-        interval = String(t.a ?? "").trim();
-      }
+let interval = "";
+
+if(mode === "bounds"){
+
+  const L = parseNumberSafe(t.low);
+  const H = parseNumberSafe(t.high);
+
+  if(L !== null && H !== null){
+    const width = Math.abs(H - L);
+    interval = String(width.toFixed(6));
+  }
+
+}else{
+  interval = String(t.a ?? "").trim();
+}
 
       budget.push({
         symbol: t.symbol || "",
@@ -1571,6 +1596,103 @@ ${formulaBlock}
 return html;
 }
 
+function fmt_value_est(v){
+  const n = Number(v);
+  if(!Number.isFinite(n)) return v || "";
+
+  // если целое — возвращаем без дробной части
+  if(Number.isInteger(n)){
+    return String(n);
+  }
+
+  // если дробное — 3 знака
+  return n.toFixed(3);
+}
+
+function build_formula_typeB_pdf(t){
+
+  const dist = t.distribution || "Прямоугольное";
+  const mode = t.intervalMode || "center";
+  const p = t.p || "0.9545";
+
+  let divider = calcTypeBDivider(dist, p);
+
+  if(mode === "bounds"){
+
+    if(dist === "Нормальное"){
+      return `
+$$
+a = \\frac{x_{\\text{верх}} - x_{\\text{низ}}}{2}
+$$
+$$
+u_B = \\frac{a}{k},\\; p = ${p}
+$$`;
+    }
+
+    if(dist === "Прямоугольное"){
+      return `
+$$
+a = \\frac{x_{\\text{верх}} - x_{\\text{низ}}}{2}
+$$
+$$
+u_B = \\frac{a}{\\sqrt{3}}
+$$`;
+    }
+
+    if(dist === "Треугольное"){
+      return `
+$$
+a = \\frac{x_{\\text{верх}} - x_{\\text{низ}}}{2}
+$$
+$$
+u_B = \\frac{a}{\\sqrt{6}}
+$$`;
+    }
+
+    if(dist === "U-образное"){
+      return `
+$$
+a = \\frac{x_{\\text{верх}} - x_{\\text{низ}}}{2}
+$$
+$$
+u_B = \\frac{a}{\\sqrt{2}}
+$$`;
+    }
+
+    if(dist === "Трапецеидальное"){
+      return `
+$$
+a = \\frac{x_{\\text{верх}} - x_{\\text{низ}}}{2}
+$$
+$$
+u_B = \\frac{a}{${divider.toFixed(3)}}
+$$`;
+    }
+  }
+
+  if(dist === "Нормальное"){
+    return `$$ u_B = \\frac{a}{k},\\; p = ${p} $$`;
+  }
+
+  if(dist === "Прямоугольное"){
+    return `$$ u_B = \\frac{a}{\\sqrt{3}} $$`;
+  }
+
+  if(dist === "Треугольное"){
+    return `$$ u_B = \\frac{a}{\\sqrt{6}} $$`;
+  }
+
+  if(dist === "U-образное"){
+    return `$$ u_B = \\frac{a}{\\sqrt{2}} $$`;
+  }
+
+  if(dist === "Трапецеидальное"){
+    return `$$ u_B = \\frac{a}{${divider.toFixed(3)}} $$`;
+  }
+
+  return `$$ u_B = \\frac{a}{k} $$`;
+}
+
 function build_html_report_v2_js(){
 let __pageIndex = 0;
 
@@ -1605,8 +1727,12 @@ budgetRowsHTML+=`
 <tr>
 <td>${it.symbol||""}</td>
 <td>${it.unit||""}</td>
-<td>${it.value_est||""}</td>
-<td>${fmt(it.interval,3)}</td>
+<td>${fmt_value_est(it.value_est)}</td>
+<td>${
+  Number.isFinite(Number(it.interval))
+    ? Number(it.interval).toFixed(3)
+    : (it.interval ?? "")
+}</td>
 <td>${it.type||""}</td>
 <td>${it.dist||""}</td>
 <td>${fmt(it.u,3)}</td>
@@ -1669,8 +1795,15 @@ html{
   print-color-adjust: exact;
 }
 
+body{
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
 .page{
-page-break-after:always;
+  page-break-before:always;
+  page-break-after:always;
+  break-before:page;
 }
 
 .page:last-child{
@@ -1789,8 +1922,7 @@ ${modelFormulaHTML}
 
 </div>
 </div>
-</div>
-</div>
+
 
 ${tabs.filter(t=>t.kind==="A").map(t=>`
 ${pageStart()}
@@ -1930,7 +2062,7 @@ ${pageStart()}
 Формула расчета
 </div>
 <div style="padding:14px;text-align:center;background:#ffffff;">
-$$ u_B = \\frac{a}{k} $$
+${build_formula_typeB_pdf(t)}
 </div>
 </div>
 
@@ -2142,9 +2274,10 @@ for(let i=0;i<pareto.length;i++){
   const h = chartH*(p.w/100);
   const y = 20 + chartH - h;
 
-  svg += `
+svg += `
   <rect x="${x}" y="${y}" width="${barW}" height="${h}"
-        fill="${COLORS[i % COLORS.length]}" stroke="#000" stroke-width="0.8"/>
+        style="fill:${COLORS[i % COLORS.length]} !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;"
+        stroke="#000" stroke-width="0.8"/>
 
   <text x="${x+barW/2}" y="${y-4}" font-size="11" text-anchor="middle">
     ${p.w.toFixed(1)} %
@@ -2153,7 +2286,7 @@ for(let i=0;i<pareto.length;i++){
   <text x="${x+barW/2}" y="${20+chartH+16}" font-size="11" text-anchor="middle">
     ${escapeHtml(p.symbol)}
   </text>
-  `;
+`;
 }
 
 // --- оси ---
@@ -2200,6 +2333,7 @@ return html;
 
 
 async function doCalcFromUI(){
+
   const payload={
     k:2,
     X:123,
@@ -2209,9 +2343,10 @@ async function doCalcFromUI(){
   };
 
   try{
-    const data=await apiCalc(payload);
 
-    // === ищем существующую вкладку результатов ===
+    const data = await apiCalc(payload);
+
+    // === ищем вкладку результатов ===
     let resTab = null;
     for(const tt of tabs){
       if(tt && tt.kind === "R"){
@@ -2220,21 +2355,21 @@ async function doCalcFromUI(){
       }
     }
 
+    // === если есть — обновляем и переносим в конец ===
     if(resTab){
-      // обновляем
+
       resTab.results = data;
+
+      const idx = tabs.findIndex(x=>x.id===resTab.id);
+      if(idx !== -1){
+        const tmove = tabs.splice(idx,1)[0];
+        tabs.push(tmove);
+      }
+
       setActiveTab(resTab.id);
 
-const btnPdf = document.getElementById("btn-pdf");
-if(btnPdf) btnPdf.style.display = "block";
-
-const btnPareto = document.getElementById("btn-pareto");
-if(btnPareto) btnPareto.style.display = "block";
-
-
-      renderActiveTab();
     }else{
-      // создаём первую
+
       tabCounter += 1;
       const id = "tab_" + tabCounter;
 
@@ -2248,20 +2383,23 @@ if(btnPareto) btnPareto.style.display = "block";
 
       tabs.push(tab);
       setActiveTab(id);
-
-const btnPdf = document.getElementById("btn-pdf");
-if(btnPdf) btnPdf.style.display = "block";
-
-const btnPareto = document.getElementById("btn-pareto");
-if(btnPareto) btnPareto.style.display = "block";
     }
 
-    return;
+    const btnPdf = document.getElementById("btn-pdf");
+    if(btnPdf) btnPdf.style.display = "block";
+
+    const btnPareto = document.getElementById("btn-pareto");
+    if(btnPareto) btnPareto.style.display = "block";
+    autoSaveProject();
+
+    renderTabs();
+    renderActiveTab();
 
   }catch(err){
     alert("Ошибка запроса");
   }
 }
+
 document.addEventListener('keydown',function(e){
   if(e.key==="F9"){
     e.preventDefault();
@@ -2300,6 +2438,12 @@ document.getElementById("btn-pdf").onclick=function(){
   const mj = w.document.createElement("script");
   mj.src = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js";
   w.document.head.appendChild(mj);
+
+mj.onload = function(){
+  if(w.MathJax){
+    w.MathJax.typesetPromise();
+  }
+};
 
   w.focus();
 };
@@ -2436,6 +2580,13 @@ function makeProjectPayload(){
     activeTabId: activeTabId,
     tabs: tabs
   };
+}
+
+function autoSaveProject(){
+  try{
+    const payload = makeProjectPayload();
+    localStorage.setItem("scalepro_autosave", JSON.stringify(payload));
+  }catch(e){}
 }
 
 function normalizeTabsAfterLoad(){
@@ -2590,6 +2741,49 @@ document.addEventListener("mousedown", function(e){
   }
 
 });
+
+// === AUTOLOAD PROJECT ===
+try{
+  const saved = localStorage.getItem("scalepro_autosave");
+  if(saved){
+    const obj = JSON.parse(saved);
+    loadProjectPayload(obj);
+  }
+}catch(e){}
+
+try{
+  const saved = localStorage.getItem("scalepro_autosave");
+  if(saved){
+    loadProjectPayload(JSON.parse(saved));
+  }
+}catch(e){}
+
+// === НОВЫЙ ПРОЕКТ ===
+const btnNew = document.getElementById("btn-new");
+
+if(btnNew){
+  btnNew.onclick=function(){
+
+    const ok = confirm("Начать новый проект?\nВсе текущие данные будут удалены.");
+    if(!ok) return;
+
+    tabs = [];
+    activeTabId = null;
+    tabCounter = 0;
+
+    localStorage.removeItem("scalepro_autosave");
+
+    const btnPdf = document.getElementById("btn-pdf");
+    if(btnPdf) btnPdf.style.display="none";
+
+    const btnPareto = document.getElementById("btn-pareto");
+    if(btnPareto) btnPareto.style.display="none";
+
+    renderTabs();
+    renderActiveTab();
+  };
+}
+
 console.log("SCRIPT LOADED OK");
 </script>
 </body>
