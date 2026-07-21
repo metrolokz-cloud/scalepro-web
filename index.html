@@ -1971,7 +1971,7 @@ ${pageStart()}
 ${
 (()=>{
 const m = calcTypeA_mean(t.observations);
-return (m===null)?"":m.toFixed(3)+" Ом";
+return (m===null)?"":(m.toFixed(3) + (t.unit ? " " + escapeHtml(t.unit) : ""));
 })()
 }
 </div>
@@ -1981,7 +1981,7 @@ return (m===null)?"":m.toFixed(3)+" Ом";
 ${
 (()=>{
 const u = calcTypeA_u(t.observations);
-return (u===null)?"":u.toFixed(3)+" Ом";
+return (u===null)?"":(u.toFixed(3) + (t.unit ? " " + escapeHtml(t.unit) : ""));
 })()
 }
 </div>
@@ -2182,19 +2182,25 @@ ${budgetRowsHTML}
 
 <div style="margin-top:18px;font-size:12pt;line-height:1.6;">
 
+${(() => {
+  const mainUnit = rows.find(r => r.unit && String(r.unit).trim() !== "")?.unit?.trim() || "";
+  const unitStr = mainUnit ? " " + escapeHtml(mainUnit) : "";
+  return `
 <p>
 <b>Суммарная стандартная неопределенность:</b><br>
-u<sub>c</sub> = ${fmt(results.u_c,3)} Ом
+u<sub>c</sub> = ${fmt(results.u_c,3)}${unitStr}
 </p>
 
 <p>
 <b>Расширенная неопределенность:</b><br>
-U = k · u<sub>c</sub> = ${fmt(results.k,2)} · ${fmt(results.u_c,3)} = ${fmt(results.U,2)} Ом
+U = k · u<sub>c</sub> = ${fmt(results.k,2)} · ${fmt(results.u_c,3)} = ${fmt(results.U,2)}${unitStr}
 </p>
 
 <p>
 <b>Результат:</b><br>
-U = ± ${fmt(results.U,2)} Ом (k = ${fmt(results.k,2)}; p = 95 %)
+U = ± ${fmt(results.U,2)}${unitStr} (k = ${fmt(results.k,2)}; p = 95 %)
+</p>`;
+})()}
 
 <p>
 <b>Относительная расширенная неопределенность:</b><br>
