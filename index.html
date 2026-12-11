@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -474,6 +474,48 @@ body.modal-open{
   outline: none;
 }
 
+
+* { box-sizing:border-box }
+body {font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#172f38;background:#f2f5f3}
+#workspace {padding:0;gap:0;min-height:100vh;height:auto;align-items:stretch}
+#left-panel {background:#163d40;color:#fff;border:0;border-radius:0;box-shadow:none;width:232px;flex:none;padding:28px 17px;gap:6px}
+.brand {font-size:26px;font-weight:700;letter-spacing:-1px;margin:0 8px 28px}
+.panel-title {color:#b9d4ce;margin:15px 8px 4px}
+.cmd-btn {box-shadow:none;font:inherit;border-radius:7px;cursor:pointer;background:white}
+#left-panel .cmd-btn {text-align:left;background:transparent;border:1px solid #426361;color:white;margin:0;padding:10px 13px}
+#left-panel .cmd-btn:hover {background:#285452}
+#left-panel #btn-calc {background:#c4ecb2;color:#153c32;font-weight:700;border-color:transparent}
+#main-area {min-width:0;border:0;border-radius:0;box-shadow:none;background:#f2f5f3}
+.workspace-head {background:white;padding:22px clamp(16px,3vw,46px);border-bottom:1px solid #d4ded9;font-size:21px;font-weight:650}
+#tabs-bar {overflow-x:auto;height:auto;align-items:center;padding:10px clamp(16px,3vw,46px);background:#fff}
+#tabs-bar:empty {display:none}
+.tab-btn {min-width:90px;border:1px solid #cbd8d4;border-radius:6px;background:white;box-shadow:none;padding-right:30px}
+.tab-btn.active {background:#dcefe8;color:#16483d;border-color:#75a99c;box-shadow:none}
+#tab-content {padding:clamp(16px,3vw,46px);gap:15px;overflow:visible}
+.group-box,.start {width:100%;max-width:1020px;border-radius:12px;background:white;border:1px solid #d3dfdb;box-shadow:none}
+.group-box:hover {box-shadow:none}
+.group-box>div:first-child {font-size:18px;color:#194f49}
+.form-row {flex-wrap:wrap}
+.txt {height:80px;resize:vertical;flex:1;min-width:180px}
+.start {padding:clamp(20px,4vw,50px);margin:12px 0}
+.start h1 {margin:0;font-size:clamp(24px,3vw,39px);line-height:1.15;letter-spacing:-1px}
+.start p {color:#536b6b;margin:10px 0 26px}
+.choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.choice {background:#f3f8f6;color:#163d40;border:1px solid #bfd4ce;border-radius:9px;text-align:left;padding:20px;cursor:pointer;font:inherit}
+.choice:hover {background:#e6f2eb;border-color:#639587}
+.choice strong,.choice span {display:block}.choice strong {font-size:20px;margin-bottom:5px}
+button:focus-visible,[tabindex]:focus-visible {outline:3px solid #df9e38;outline-offset:2px}
+#popup-type {width:470px} #popup-type .choice {flex:1;padding:12px} #popup-type,#popup-obs {z-index:10;max-width:94vw}
+.budget-scroll {overflow-x:auto}.budget-scroll table {min-width:1160px}
+#tab-content td,#tab-content th {border-color:#c6d4d1!important}#tab-content th {background:#ecf3ef!important}
+@media(max-width:760px){
+#workspace {display:block} #left-panel {width:100%;display:grid;grid-template-columns:1fr 1fr;padding:14px;gap:6px}
+.brand {grid-column:1/-1;margin:0 0 5px;font-size:21px}.panel-title {display:none}
+#left-panel .cmd-btn {font-size:13px}.choices {grid-template-columns:1fr}.form-row {display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.form-row label {width:auto!important;margin-left:0!important}.form-row .inp {max-width:100%}
+#tab-content .summary-fields {grid-template-columns:minmax(0,1fr) minmax(80px,35%)!important}
+.summary-fields input {width:100%!important}.workspace-head {font-size:18px}
+}
 </style>
 </head>
 
@@ -485,52 +527,22 @@ body.modal-open{
 
 
   <div id="left-panel">
-  <div class="panel-title">Команды</div>
-
-<button class="cmd-btn" id="btn-new">
-  Новый проект
-</button>
-
-  <button class="cmd-btn" id="btn-add">
-    Добавить неопределенность
-  </button>
-
-  <button class="cmd-btn" id="btn-save">
-    Сохранить проект
-  </button>
-
-  <button class="cmd-btn" id="btn-open">
-    Открыть проект
-  </button>
-
-  <button class="cmd-btn" id="btn-calc">
-    Рассчитать (F9)
-  </button>
-
-  <button class="cmd-btn" id="btn-pdf" style="display:none;">
-  Отчет PDF
-</button>
-
-<button class="cmd-btn" id="btn-pareto" style="display:none;">
-  Диаграмма Парето
-</button>
-
+  <div class="brand">Scale Pro</div>
+<div class="panel-title">Проект</div>
+<button class="cmd-btn" id="btn-new">Новый проект</button>
+<button class="cmd-btn" id="btn-open">Открыть проект</button>
+<button class="cmd-btn" id="btn-save">Сохранить проект</button>
+<div class="panel-title">Расчет</div>
+<button class="cmd-btn" id="btn-add">Добавить источник</button>
+<button class="cmd-btn" id="btn-calc">Рассчитать · F9</button>
+<button class="cmd-btn" id="btn-pdf" style="display:none">Отчет PDF</button>
+<button class="cmd-btn" id="btn-pareto" style="display:none">Диаграмма Парето</button>
 </div>
 
   <div id="main-area">
 
-<div style="
-padding:8px 16px;
-font-size:13px;
-color:#475569;
-border-bottom:1px solid rgba(15,23,42,.08);
-background:#f8fafc;
-">
-
-<b>Scale Pro</b> — сервис для оценки неопределенности измерений при калибровке и поверке средств измерений
-
-</div>
-    <div id="tabs-bar"></div>
+<header class="workspace-head">Оценка неопределенности измерений</header>
+<div id="tabs-bar"></div>
     <div id="tab-content"></div>
   </div>
 
@@ -555,8 +567,8 @@ background:#f8fafc;
   gap:14px;
   margin-top:10px;
 ">
-  <button id="btn-type-a" class="cmd-btn" style="width:120px;">Тип A</button>
-  <button id="btn-type-b" class="cmd-btn" style="width:120px;">Тип B</button>
+  <button id="btn-type-a" class="choice"><strong>Тип A</strong>Повторные измерения</button>
+  <button id="btn-type-b" class="choice"><strong>Тип B</strong>Интервал и распределение</button>
 </div>
   </div>
 
@@ -625,6 +637,7 @@ function closeTab(id){
   const idx = tabs.findIndex(t => t.id === id);
   if(idx === -1) return;
 
+  if(tabs[idx].kind !== "R" && !confirm("Удалить источник из проекта?")) return;
   const wasActive = (activeTabId === id);
   tabs.splice(idx, 1);
 
@@ -637,9 +650,12 @@ function closeTab(id){
 
   renderTabs();
   renderActiveTab();
+  autoSaveProject();
 }
 
 function renderTabs(){
+  const hasResults = tabs.some(t => t.kind === "R");
+  for(const id of ["btn-pdf","btn-pareto"]) document.getElementById(id).style.display = hasResults ? "block" : "none";
   const bar = document.getElementById("tabs-bar");
   if(!bar) return;
 
@@ -648,8 +664,8 @@ function renderTabs(){
     const isActive = (t.id === activeTabId);
     html += `
       <div class="tab-btn ${isActive ? "active" : ""}" data-tab="${escapeHtml(t.id)}">
-        ${escapeHtml((t.symbol && String(t.symbol).trim()) ? String(t.symbol).trim() : (t.title + " ?"))}
-        <button class="tab-close" data-close="${escapeHtml(t.id)}">&#10005;</button>
+        ${escapeHtml((t.symbol && String(t.symbol).trim()) ? String(t.symbol).trim() : ("Тип " + t.kind))}
+        <button class="tab-close" aria-label="Закрыть вкладку" data-close="${escapeHtml(t.id)}">&#10005;</button>
       </div>
     `;
   }
@@ -676,9 +692,12 @@ function renderActiveTab(){
 
   const t = tabs.find(x => x.id === activeTabId);
   if(!t){
-    box.innerHTML = "";
-
-autoSaveProject();
+    box.innerHTML = `<section class="start"><h1>Добавьте первый источник</h1>
+    <p>Выберите способ оценки стандартной неопределенности.</p><div class="choices">
+    <button class="choice" id="start-a"><strong>Тип A</strong><span>По серии повторных измерений</span></button>
+    <button class="choice" id="start-b"><strong>Тип B</strong><span>По заданному интервалу и распределению</span></button></div></section>`;
+    document.getElementById("start-a").onclick = createTypeATab;
+    document.getElementById("start-b").onclick = createTypeBTab;
     return;
   }
 
@@ -835,15 +854,15 @@ function renderTypeBForm(t){
     <div style="font-weight:bold;margin-bottom:8px;">Общие данные</div>
 
     <div class="form-row">
-      <label>Условное обозначение:</label>
+      <label for="b-symbol">Условное обозначение:</label>
       <input class="inp" autocomplete="off" id="b-symbol" style="width:90px;" value="${escapeHtml(t.symbol)}">
 
-      <label style="width:150px;">Единица измерения:</label>
+      <label style="width:150px;" for="b-unit">Единица измерения:</label>
       <input class="inp" autocomplete="off" id="b-unit" style="width:70px;" value="${escapeHtml(t.unit)}">
     </div>
 
     <div class="form-row" style="align-items:flex-start;">
-      <label style="margin-top:6px;">Описание источника неопределенности:</label>
+      <label style="margin-top:6px;" for="b-desc">Описание источника неопределенности:</label>
       <textarea class="txt" autocomplete="off" id="b-desc">${escapeHtml(t.desc)}</textarea>
     </div>
 
@@ -856,7 +875,7 @@ function renderTypeBForm(t){
     </div>
 
     <div class="form-row">
-      <label>Распределение вероятности:</label>
+      <label for="b-dist">Распределение вероятности:</label>
       <select class="inp" id="b-dist" style="width:160px;">
         <option ${t.distribution==="Нормальное"?"selected":""}>Нормальное</option>
         <option ${t.distribution==="Прямоугольное"?"selected":""}>Прямоугольное</option>
@@ -882,13 +901,13 @@ function renderTypeBForm(t){
 
     ${isCenter ? `
     <div class="form-row" style="gap:10px;">
-      <label style="width:160px;">Центр интервала x0:</label>
+      <label style="width:160px;" for="b-x0">Центр интервала x0:</label>
       <input class="inp" autocomplete="off" id="b-x0" style="width:120px;" value="${escapeHtml(t.x0)}">
 
-      <label style="width:170px;">Полуширина интервала a:</label>
+      <label style="width:170px;" for="b-a">Полуширина интервала a:</label>
       <input class="inp" autocomplete="off" id="b-a" style="width:120px;" value="${escapeHtml(t.a)}">
 
-      <label style="width:150px;${isNormal?"":"visibility:hidden;"}">Уровень доверия p:</label>
+      <label style="width:150px;${isNormal?"":"visibility:hidden;"}" for="b-p">Уровень доверия p:</label>
       <select class="inp" id="b-p" style="width:90px;${isNormal?"":"visibility:hidden;"}">
         <option ${t.p==="0.90"?"selected":""}>0.90</option>
         <option ${t.p==="0.95"?"selected":""}>0.95</option>
@@ -899,13 +918,13 @@ function renderTypeBForm(t){
     </div>
     ` : `
         <div class="form-row" style="gap:10px;">
-      <label style="width:160px;">Нижняя граница:</label>
+      <label style="width:160px;" for="b-low">Нижняя граница:</label>
       <input class="inp" autocomplete="off" id="b-low" style="width:120px;" value="${escapeHtml(t.low)}">
 
-      <label style="width:170px;">Верхняя граница:</label>
+      <label style="width:170px;" for="b-high">Верхняя граница:</label>
       <input class="inp" autocomplete="off" id="b-high" style="width:120px;" value="${escapeHtml(t.high)}">
 
-      <label style="width:150px;${isNormal?"":"visibility:hidden;"}">Уровень доверия p:</label>
+      <label style="width:150px;${isNormal?"":"visibility:hidden;"}" for="b-p">Уровень доверия p:</label>
       <select class="inp" id="b-p" style="width:90px;${isNormal?"":"visibility:hidden;"}">
         <option ${t.p==="0.90"?"selected":""}>0.90</option>
         <option ${t.p==="0.95"?"selected":""}>0.95</option>
@@ -1025,15 +1044,15 @@ function renderTypeAForm(t){
     <div style="font-weight:bold;margin-bottom:8px;">Общие данные</div>
 
     <div class="form-row">
-      <label>Условное обозначение:</label>
+      <label for="a-symbol">Условное обозначение:</label>
       <input class="inp" autocomplete="off" id="a-symbol" value="${escapeHtml(t.symbol)}">
 
-      <label style="width:140px;">Единица измерения:</label>
+      <label style="width:140px;" for="a-unit">Единица измерения:</label>
       <input class="inp" autocomplete="off" id="a-unit" style="width:120px;" value="${escapeHtml(t.unit)}">
     </div>
 
     <div class="form-row" style="align-items:flex-start;">
-      <label style="margin-top:6px;">Описание источника неопределенности:</label>
+      <label style="margin-top:6px;" for="a-desc">Описание источника неопределенности:</label>
       <textarea class="txt" autocomplete="off" id="a-desc">${escapeHtml(t.desc)}</textarea>
     </div>
 
@@ -1046,11 +1065,11 @@ function renderTypeAForm(t){
     </div>
 
     <div class="form-row">
-      <label>Количество наблюдений n:</label>
+      <label for="a-n">Количество наблюдений n:</label>
       <input class="inp" autocomplete="off" id="a-n" style="width:80px;" value="${escapeHtml(t.n)}">
 
       <button class="cmd-btn" id="btn-create-obs" type="button" style="width:200px;margin-bottom:0;">
-        Создать наблюдения
+        Ввести наблюдения
       </button>
     </div>
     <div id="a-obs-hint" style="margin-top:8px;font-size:13px;color:#333;">
@@ -1113,7 +1132,7 @@ function renderResultsForm(r){
   };
 
   const u_c = (r && r.u_c != null) ? fmt(r.u_c, 6) : "";
-  const k   = (r && r.k   != null) ? fmt(r.k, 1)   : "2.0";
+  const k   = (r && r.k   != null) ? String(r.k)   : "2.0";
   const U   = (r && r.U   != null) ? fmt(r.U, 6)   : "";
 const Urel = (r && r.U_rel != null) ? fmt(r.U_rel, 4) : "";
 
@@ -1130,7 +1149,7 @@ const Urel = (r && r.U_rel != null) ? fmt(r.U_rel, 4) : "";
       </button>
     </div>
 
-        <table style="border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed;">
+        <div class="budget-scroll"><table style="border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed;">
 
 <colgroup>
 <col style="width:90px">   <!-- Переменная -->
@@ -1185,9 +1204,9 @@ const Urel = (r && r.U_rel != null) ? fmt(r.U_rel, 4) : "";
 </th></tr>
 </thead>
 <tbody id="results-tbody"></tbody>
-</table>
+</table></div>
 
-    <div style="margin-top:18px;display:grid;grid-template-columns:320px 140px;column-gap:10px;row-gap:10px;align-items:center;">
+    <div class="summary-fields" style="margin-top:18px;display:grid;grid-template-columns:320px 140px;column-gap:10px;row-gap:10px;align-items:center;">
       <div>Суммарная стандартная неопределенность u_s</div>
 <input class="inp" id="res-uc" style="width:140px;text-align:center;color:#1d4ed8;font-weight:bold;" value="${escapeHtml(u_c)}" readonly>
 
@@ -1201,7 +1220,7 @@ const Urel = (r && r.U_rel != null) ? fmt(r.U_rel, 4) : "";
 <input class="inp" id="res-Urel" style="width:140px;text-align:center;color:#1d4ed8;font-weight:bold;" value="${escapeHtml(Urel)}" readonly>
 
 <div>ФИО (расчет выполнил)</div>
-<input class="inp" id="res-fio" style="width:140px;text-align:center;color:#1d4ed8;font-weight:bold;" value="">
+<input class="inp" id="res-fio" style="width:140px;text-align:center;color:#1d4ed8;font-weight:bold;" value="${escapeHtml(r.fio || '')}">
 
 </div>
 
@@ -1306,6 +1325,7 @@ if(Number.isFinite(X_val) && X_val !== 0){
       t.results.U = Ucalc;
       t.results.k = kVal;
       t.results.U_rel = U_rel;
+      document.getElementById("res-Urel").value = U_rel == null ? "" : U_rel.toFixed(4);
     }
   }
 
@@ -1332,6 +1352,8 @@ if(inpFio){
 
     const U = uc * k;
     inpU.value = U.toFixed(6);
+    t.results.U_rel = Number.isFinite(X_val) && X_val !== 0 ? U / X_val * 100 : null;
+    document.getElementById("res-Urel").value = t.results.U_rel == null ? "" : t.results.U_rel.toFixed(4);
 
     if(t){
       t.results.k = k;
@@ -1347,10 +1369,10 @@ function openObsPopup(t){
   const box = document.getElementById("popup-obs-content");
   if(!popup || !box) return;
 
-  const n = parseInt(String(t.n ?? "").trim(), 10);
+  const n = Number(String(t.n ?? "").trim());
 console.log("OPEN OBS POPUP", n, t);
-  if(!n || n < 2){
-    alert("Введите корректное количество наблюдений (n ? 2)");
+  if(!Number.isSafeInteger(n) || n < 2){
+    alert("Введите корректное количество наблюдений (n ≥ 2)");
     return;
   }
 
@@ -1372,7 +1394,7 @@ console.log("OPEN OBS POPUP", n, t);
     `;
   }
 
-  box.innerHTML = `
+  box.innerHTML = `<p>Можно вставить столбец из Excel, начиная с выбранной строки.</p>
     <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
       <tr>
         <th style="border:1px solid #a0a0a0;padding:4px;background:#f0f0f0;width:60px;">№</th>
@@ -1381,6 +1403,21 @@ console.log("OPEN OBS POPUP", n, t);
       ${rows}
     </table>
   `;
+
+  box.onpaste = event => {
+    if (!event.target.matches("[data-obs-popup]")) return;
+    const text = event.clipboardData.getData("text/plain").trimEnd();
+    if (!/[\r\n\t]/.test(text)) return;
+    event.preventDefault();
+    const values = text.split(/\r\n|\r|\n/);
+    const fields = box.querySelectorAll("[data-obs-popup]");
+    const start = Number(event.target.dataset.obsPopup);
+    if (values.length > fields.length - start || values.some(value => parseNumberSafe(value) === null)) {
+      alert("Выберите один числовой столбец. Для вставки должно хватать строк.");
+      return;
+    }
+    values.forEach((value, index) => { fields[start + index].value = value.trim(); });
+  };
 
   const btnOk = document.getElementById("btn-obs-ok");
   const btnCancel = document.getElementById("btn-obs-cancel");
@@ -1399,6 +1436,7 @@ console.log("OPEN OBS POPUP", n, t);
         vals[idx] = inp.value;
       });
       t.observations = vals;
+      autoSaveProject();
       popup.style.display = "none";
       renderActiveTab();
     };
@@ -1708,652 +1746,113 @@ $$`;
 }
 
 function build_html_report_v2_js(){
-let __pageIndex = 0;
-
-function pageStart(cls=""){
-  __pageIndex++;
-  return '<div class="page '+cls+'">';
-}
-
-const rows = buildBudgetFromTabs();
-
-const tRes = tabs.find(t=>t.kind==="R");
-const results = (tRes && tRes.results) ? tRes.results : {};
-
-const fmt = (v,n)=>Number.isFinite(Number(v))?Number(v).toFixed(n):"";
-
-let budgetRowsHTML="";
-let total_u2=0;
-
-for(const it of rows){
-const u=Number(it.u);
-if(Number.isFinite(u)) total_u2+=u*u;
-}
-
-for(const it of rows){
-
-const u = Number(it.u);
-const w = (Number.isFinite(u) && total_u2>0)
-  ? (u*u/total_u2*100).toFixed(2)+" %"
-  : "";
-
-budgetRowsHTML+=`
-<tr>
-<td>${it.symbol||""}</td>
-<td>${it.unit||""}</td>
-<td>${fmt_value_est(it.value_est)}</td>
-<td>${
-  Number.isFinite(Number(it.interval))
-    ? Number(it.interval).toFixed(3)
-    : (it.interval ?? "")
-}</td>
-<td>${it.type||""}</td>
-<td>${it.dist||""}</td>
-<td>${fmt(it.u,3)}</td>
-<td>${it.nu||""}</td>
-<td>1</td>
-<td>${w}</td>
-</tr>`;
-}
-
-
-
-const symbols = rows
-  .map(r => String(r.symbol || "").trim())
-  .filter(s => s.length > 0);
-
-let modelFormula="";
-let modelFormulaHTML="";
-let descHTML="";
-
-if(symbols.length){
-modelFormula="u_c = \\sqrt{"+symbols.map(s=>"{"+s+"}^2").join(" + ")+"}";
-}
-
-if(modelFormula){
-modelFormulaHTML = '<div class="math-model">$$ '+modelFormula+' $$</div>';
-}
-
-for(const t of tabs){
-if(t.kind==="A"||t.kind==="B"){
-descHTML += '<h3>'+(t.symbol||"")+'</h3><p>'+escapeHtml(t.desc||"")+'</p>';
-}
-}
-
-const html=`
-<html>
-
-<head>
-<meta charset="utf-8">
-
-
-
-<style>
-
-
-
-.subhead{
-background:#e3e3e3 !important;
-border-bottom:1px solid #bfbfbf !important;
-font-size:12pt !important;
-font-weight:bold !important;
-padding:8px 14px !important;
-}
-@page{size:A4 portrait;margin:15mm;}
-
-
-
-body{font-family:"Times New Roman";font-size:9.5pt;}
-html{
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-
-body{
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
-}
-
-.page{
-  page-break-before:always;
-  page-break-after:always;
-  break-before:page;
-}
-
-.page:last-child{
-page-break-after:auto;
-}
-
-
-table{border-collapse:collapse;width:100%;}
-th,td{border:1px solid #000;padding:4px;text-align:center;}
-.vertical{
-writing-mode:vertical-rl;
-transform:rotate(180deg);
-white-space:nowrap;
-padding:6px 2px;
-}
-
-h1{text-align:center;font-size:16pt;}
-
-
-
-
-
-/* === SCALE PRO DESKTOP MATH === */
-
-mjx-container{
-margin:0 !important;
-padding:0 !important;
-}
-
-.mjx-chtml{
-font-family:"Times New Roman" !important;
-font-size:100% !important;
-line-height:1.0 !important;
-}
-
-.math-model{
-margin-top:4px;
-margin-bottom:4px;
-text-align:center;
-}
-
-.subhead{
-background:#dcdcdc;
-padding:8px 14px;
-font-weight:bold;
-border-bottom:1px solid #bfbfbf;
-}
-
-</style>
-</head>
-<body>
-
-${pageStart()}
-
-<div style="text-align:center;">
-<h1 style="font-size:15pt;margin:0;">
-Отчет об оценке неопределенности измерений №____
-</h1>
-</div>
-
-<div style="border:1px solid #cfcfcf;border-radius:12px;overflow:hidden;margin-top:10px;">
-<div style="background:#dcdcdc;padding:10px 16px;font-weight:bold;font-size:13pt;">
-Описание оценки и метода оценки неопределенности
-</div>
-
-<div style="padding:10px 16px;text-align:justify;font-size:14pt;line-height:1.15;font-style:italic;">
-
-<p style="margin:0;text-indent:1.25cm;">
-Оценка неопределенности результата измерения выполнена в соответствии с международным руководством
-JCGM 100:2008 (Evaluation of measurement data - Guide to the expression of uncertainty in measurement (GUM)).
-</p>
-
-<p style="margin:6px 0 0 0;text-indent:1.25cm;">
-При выполнении оценки также применены положения РИ 03-07.13 СМ
-«Выражение и оценивание неопределенности результатов измерения», а также требования
-СТ РК 2.184-2010 «Оценка неопределенности при калибровке и поверке средств измерений».
-</p>
-
-<p style="margin:6px 0 0 0;text-indent:1.25cm;">
-Оценка неопределенности выполнена путем идентификации источников неопределенности,
-количественной оценки стандартных неопределенностей методами типа A и типа B.
-</p>
-
-</div>
-</div>
-
-<div style="border:1px solid #cfcfcf;border-radius:12px;overflow:hidden;margin-top:10px;">
-<div style="background:#dcdcdc;padding:10px 16px;font-weight:bold;font-size:13pt;">
-Описание математической модели измерения
-</div>
-
-<div style="padding:10px 16px;text-align:justify;font-size:14pt;line-height:1.15;font-style:italic;">
-<p style="margin:0;text-indent:1.25cm;">
-Суммарная стандартная неопределенность результата измерения определяется путем объединения стандартных неопределенностей входных величин методом корневой суммы квадратов при условии отсутствия корреляции между входными величинами и принятии коэффициентов чувствительности равными единице.
-</p>
-</div>
-</div>
-
-<div style="border:1px solid #cfcfcf;border-radius:12px;overflow:hidden;margin-top:10px;">
-<div style="background:#dcdcdc;padding:10px 16px;font-weight:bold;font-size:13pt;">
-Математическая модель измерения
-</div>
-
-<div style="padding:10px 16px;text-align:justify;font-size:14pt;line-height:1.15;font-style:italic;">
-
-<div class="math-model">
-$$ u_c = \\sqrt{\\sum_{i=1}^{\\mathrm{n}} u_i^2} $$
-</div>
-
-<p style="margin-top:6px;">где:</p>
-<p>u_c — суммарная стандартная неопределённость результата измерения</p>
-<p>u_i — стандартная неопределённость i-го источника неопределённости</p>
-<p>n — количество источников неопределённости</p>
-
-${modelFormulaHTML}
-
-</div>
-</div>
-
-
-${tabs.filter(t=>t.kind==="A").map(t=>`
-${pageStart()}
-
-<h1>Источник стандартной неопределенности (тип A)</h1>
-
-<div style="border:1px solid #bfbfbf;border-radius:14px;margin-top:8px;background:#ffffff;overflow:hidden;">
-
-<div style="background:#dcdcdc;padding:8px 14px;font-weight:bold;border-bottom:1px solid #bfbfbf;font-size:12pt;">
-Параметры источника
-</div>
-
-<div style="padding:12px 16px;font-size:12pt;">
-
-<div style="display:flex;gap:20px;align-items:flex-start;">
-
-<div style="flex:1;">
-
-<div style="display:grid;grid-template-columns:220px 140px;row-gap:6px;column-gap:30px;line-height:1.35;">
-
-<div><b>Переменная:</b></div>
-<div style="font-style:italic;">${escapeHtml(t.symbol||"")}</div>
-
-<div><b>Тип:</b></div>
-<div style="font-style:italic;">A</div>
-
-<div><b>Распределение:</b></div>
-<div style="font-style:italic;">Нормальное</div>
-
-<div><b>Значение оценки:</b></div>
-<div style="font-style:italic;">
-${
-(()=>{
-const m = calcTypeA_mean(t.observations);
-return (m===null)?"":(m.toFixed(3) + (t.unit ? " " + escapeHtml(t.unit) : ""));
-})()
-}
-</div>
-
-<div><b>Стандартная неопределенность:</b></div>
-<div style="font-style:italic;">
-${
-(()=>{
-const u = calcTypeA_u(t.observations);
-return (u===null)?"":(u.toFixed(3) + (t.unit ? " " + escapeHtml(t.unit) : ""));
-})()
-}
-</div>
-
-</div>
-
-<div style="border:1px solid #cfcfcf;border-radius:12px;margin-top:10px;background:#ffffff;overflow:hidden;max-width:420px;">
-<div style="background:#dcdcdc;padding:8px 14px;font-weight:bold;border-bottom:1px solid #bfbfbf;font-size:12pt;">
-Формула расчета
-</div>
-<div style="padding:14px;text-align:center;background:#ffffff;">
-$$ u_A = \\sqrt{\\frac{1}{n(n-1)} \\sum_{i=1}^{n}(x_i-\\bar{x})^2} $$
-</div>
-</div>
-
-<div style="margin-top:8px;">
-<b>Описание источника</b>
-<p style="text-align:justify;font-style:italic;line-height:1.15;">
-${escapeHtml(t.desc||"")}
-</p>
-</div>
-
-</div>
-
-<div style="
-width:260px;
-border:1px solid #bfbfbf;
-border-radius:14px;
-overflow:hidden;
-background:#ffffff;
-">
-
-<div style="background:#dcdcdc;padding:8px 14px;font-weight:bold;text-align:center;font-size:12pt;">
-Результаты наблюдений
-</div>
-
-<table style="border-collapse:collapse;width:100%;font-size:11pt;">
-<tr><th style="border:1px solid #000;">№</th><th style="border:1px solid #000;">Значение</th></tr>
-
-${(t.observations||[]).map((v,i)=>`
-<tr>
-<td style="border:1px solid #000;">${i+1}</td>
-<td style="border:1px solid #000;">${escapeHtml(v||"")}</td>
-</tr>
-`).join("")}
-
-</table>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-`).join("")}
-
-${tabs.filter(t=>t.kind==="B").map(t=>`
-
-${pageStart()}
-<h1>Источник стандартной неопределенности (тип B)</h1>
-
-<div style="border:1px solid #bfbfbf;border-radius:14px;margin-top:8px;background:#ffffff;overflow:hidden;">
-
-<div style="background:#dcdcdc;padding:8px 14px;font-weight:bold;border-bottom:1px solid #bfbfbf;font-size:12pt;">
-Параметры источника
-</div>
-
-<div style="padding:12px 16px;font-size:12pt;">
-
-<div style="display:grid;grid-template-columns:220px 220px;row-gap:6px;column-gap:30px;line-height:1.35;">
-
-<div><b>Переменная:</b></div>
-<div style="font-style:italic;">${escapeHtml(t.symbol||"")}</div>
-
-<div><b>Тип:</b></div>
-<div style="font-style:italic;">B</div>
-
-<div><b>Распределение:</b></div>
-<div style="font-style:italic;">${escapeHtml(t.distribution||"")}</div>
-
-<div><b>Полуширина интервала a:</b></div>
-<div style="font-style:italic;">${escapeHtml(t.a||"")}</div>
-
-<div><b>Стандартная неопределенность:</b></div>
-<div style="font-style:italic;">${escapeHtml(t.u||"")}</div>
-
-</div>
-
-<div style="border:1px solid #cfcfcf;border-radius:12px;margin-top:10px;background:#ffffff;overflow:hidden;max-width:420px;">
-<div style="background:#dcdcdc;padding:8px 14px;font-weight:bold;border-bottom:1px solid #bfbfbf;font-size:12pt;">
-Формула расчета
-</div>
-<div style="padding:14px;text-align:center;background:#ffffff;">
-${build_formula_typeB_pdf(t)}
-</div>
-</div>
-
-<div style="margin-top:8px;">
-<b>Описание источника</b>
-<p style="text-align:justify;font-style:italic;line-height:1.15;">
-${escapeHtml(t.desc||"")}
-</p>
-</div>
-
-</div>
-
-</div>
-
-</div>
-`).join("")}
-
-${(()=>{
-const syms = rows
-  .map(r=>String(r.symbol||"").trim())
-  .filter(s=>s.length>0);
-
-if(!syms.length) return "";
-
-let head = `<tr><th></th>`;
-for(const s of syms) head += `<th>${escapeHtml(s)}</th>`;
-head += `</tr>`;
-
-let body = "";
-for(let i=0;i<syms.length;i++){
-  body += `<tr><th>${escapeHtml(syms[i])}</th>`;
-  for(let j=0;j<syms.length;j++){
-    body += `<td>${i===j?"1":"0"}</td>`;
-  }
-  body += `</tr>`;
-}
-
-return `
-
-${pageStart()}
-<h1>Матрица корреляции источников неопределенности</h1>
-
-<div style="border:1px solid #cfcfcf;border-radius:12px;overflow:hidden;margin-top:10px;">
-
-<div style="background:#dcdcdc;padding:10px 16px;font-weight:bold;font-size:13pt;">
-Описание корреляции
-</div>
-
-<div style="padding:10px 16px;text-align:justify;font-size:14pt;line-height:1.15;font-style:italic;">
-<p style="margin:0;text-indent:1.25cm;">
-Корреляция между различными источниками неопределенности рассмотрена.
-В расчете принято допущение об отсутствии корреляции между входными величинами (ρij = 0 при i ≠ j).
-</p>
-</div>
-
-<div style="padding:10px 16px;text-align:center;">
-<table style="margin:auto;border-collapse:collapse;">
-${head}
-${body}
-</table>
-</div>
-
-</div>
-
-</div>
-`;
-})()}
-
-${pageStart("landscape")}
-
-<h1>Бюджет неопределенности</h1>
-
-<div style="border:1px solid #cfcfcf;border-radius:12px;overflow:hidden;margin-top:10px;">
-
-<div class="subhead">
-Бюджет неопределенности
-</div>
-
-<div style="padding:12px 14px;">
-
-<table style="border-collapse:collapse;width:100%;font-size:11pt;">
-
-<tr>
-<th class="vertical">Переменная</th>
-<th class="vertical">Единица<br>измерения</th>
-<th class="vertical">Значение<br>оценки</th>
-<th class="vertical">Интервал</th>
-<th class="vertical">Тип<br>неопределенности</th>
-<th class="vertical">Распределение<br>вероятностей</th>
-<th class="vertical">Стандартная<br>неопределенность</th>
-<th class="vertical">Степени<br>свободы</th>
-<th class="vertical">Коэффициент<br>чувствительности</th>
-<th class="vertical">Процентный вклад<br>неопределенности</th>
-</tr>
-
-${budgetRowsHTML}
-
-</table>
-
-</div>
-
-</div>
-
-<div style="margin-top:18px;font-size:12pt;line-height:1.6;">
-
-${(() => {
-  const mainUnit = rows.find(r => r.unit && String(r.unit).trim() !== "")?.unit?.trim() || "";
-  const unitStr = mainUnit ? " " + escapeHtml(mainUnit) : "";
-  return `
-<p>
-<b>Суммарная стандартная неопределенность:</b><br>
-u<sub>c</sub> = ${fmt(results.u_c,3)}${unitStr}
-</p>
-
-<p>
-<b>Расширенная неопределенность:</b><br>
-U = k · u<sub>c</sub> = ${fmt(results.k,2)} · ${fmt(results.u_c,3)} = ${fmt(results.U,2)}${unitStr}
-</p>
-
-<p>
-<b>Результат:</b><br>
-U = ± ${fmt(results.U,2)}${unitStr} (k = ${fmt(results.k,2)}; p = 95 %)
-</p>`;
-})()}
-
-<p>
-<b>Относительная расширенная неопределенность:</b><br>
-U<sub>rel</sub> = ${
-  Number.isFinite(Number(results.U_rel))
-    ? "± " + fmt(results.U_rel,2) + " %"
-    : ""
-}
-</p>
-
-</p>
-
-<div style="margin-top:28px;font-size:12pt;">
-Расчет произвел: ${
-(results.fio && String(results.fio).trim())
-? escapeHtml(results.fio)
-: "________________"
-}
-<br>
-«____» ______________ 20____ г.
-</div>
-
-</div>
-
-</div>
-
-${(()=>{
-
-const rowsLocal = rows.slice();
-
-let total = 0;
-for(const r of rowsLocal){
-  const u = Number(r.u);
-  if(Number.isFinite(u)) total += u*u;
-}
-
-if(!total) return "";
-
-const pareto = rowsLocal.map(r=>{
-  const u = Number(r.u);
-  const w = (Number.isFinite(u) && total>0) ? (u*u/total*100) : 0;
-  return {
-    symbol: String(r.symbol||""),
-    w: w
+  const sources = tabs.filter(t => t.kind === "A" || t.kind === "B");
+  const rows = buildBudgetFromTabs();
+  const results = tabs.find(t => t.kind === "R")?.results || {};
+  const num = (value, digits = 6) => {
+    if(value == null || !Number.isFinite(value)) return "—";
+    const small = value !== 0 && Math.abs(value) < 0.5 * 10 ** -digits;
+    return small ? value.toExponential(3).replace(".", ",") :
+      value.toLocaleString("ru-RU", {maximumFractionDigits: digits});
   };
-})
-.filter(x=>x.symbol)
-.sort((a,b)=>b.w-a.w);
-
-
-// ===== ПАРАМЕТРЫ ГРАФИКА =====
-const W = 660;
-const H = 320;
-const marginLeft = 60;
-const marginBottom = 50;
-const chartW = W - marginLeft - 20;
-const chartH = H - 40 - marginBottom;
-
-const barW = chartW / pareto.length * 0.8;
-
-let svg = "";
-const COLORS = [
-"#5b7ea4",
-"#7fb36b",
-"#f08c2b",
-"#a4789a",
-"#74a7a4",
-"#c45a5a",
-"#8e9cc7",
-"#c1a36f"
-];
-
-// --- сетка 0..100 ---
-for(let i=0;i<=10;i++){
-  const y = 20 + chartH - (chartH/10)*i;
-  const val = i*10;
-
-  svg += `
-  <line x1="${marginLeft}" y1="${y}" x2="${marginLeft+chartW}" y2="${y}"
-        stroke="#999" stroke-dasharray="3,3" stroke-width="0.6"/>
-  <text x="${marginLeft-8}" y="${y+3}" font-size="10" text-anchor="end">${val}</text>
-  `;
-}
-
-// --- столбцы ---
-for(let i=0;i<pareto.length;i++){
-
-  const p = pareto[i];
-
-  const x = marginLeft + (chartW/pareto.length)*i + (chartW/pareto.length-barW)/2;
-  const h = chartH*(p.w/100);
-  const y = 20 + chartH - h;
-
-svg += `
-  <rect x="${x}" y="${y}" width="${barW}" height="${h}"
-        style="fill:${COLORS[i % COLORS.length]} !important; -webkit-print-color-adjust:exact; print-color-adjust:exact;"
-        stroke="#000" stroke-width="0.8"/>
-
-  <text x="${x+barW/2}" y="${y-4}" font-size="11" text-anchor="middle">
-    ${p.w.toFixed(1)} %
-  </text>
-
-  <text x="${x+barW/2}" y="${20+chartH+16}" font-size="11" text-anchor="middle">
-    ${escapeHtml(p.symbol)}
-  </text>
-`;
-}
-
-// --- оси ---
-svg += `
-<line x1="${marginLeft}" y1="20" x2="${marginLeft}" y2="${20+chartH}" stroke="#000"/>
-<line x1="${marginLeft}" y1="${20+chartH}" x2="${marginLeft+chartW}" y2="${20+chartH}" stroke="#000"/>
-`;
-
-return `
-
-${pageStart()}
-<h1>Диаграмма Парето</h1>
-
-<div style="border:1px solid #cfcfcf;border-radius:12px;overflow:hidden;margin-top:10px;">
-
-<div style="background:#dcdcdc;padding:10px 16px;font-weight:bold;font-size:13pt;text-align:center;">
-Вклады источников неопределенности в суммарную стандартную неопределенность (по u²), %
-</div>
-
-<div style="padding:14px 18px;text-align:center;">
-
-<svg width="${W}" height="${H}">
-${svg}
-</svg>
-
-</div>
-
-</div>
-
-</div>
-`;
-
-})()}
-
-
-
-
-</body>
-</html>`;
-
-return html;
+  const safe = value => escapeHtml(String(value ?? "").trim() || "—");
+  const name = (row, i) => safe(row.symbol || ("Источник " + (i + 1)));
+  const sum = rows.reduce((total, row) => total + row.u ** 2, 0);
+  const uc = Math.sqrt(sum);
+  const k = Number(results.k ?? 2);
+  const expanded = k * uc;
+  const X = getX_from_TypeA();
+  const units = new Set(rows.map(r => String(r.unit || "").trim()));
+  const commonUnit = units.size === 1 ? escapeHtml([...units][0]) : "";
+  const percent = row => sum ? 100 * row.u ** 2 / sum : null;
+  const interval = (source) => source.kind === "A" ? "—" :
+    source.intervalMode === "bounds" ? safe(source.low) + " … " + safe(source.high) : "± " + safe(source.a);
+  const estimate = s => s.kind === "A" ? calcTypeA_mean(s.observations) :
+    s.intervalMode === "bounds" ? calcTypeB_x0_fromBounds(s.low,s.high) : parseNumberSafe(s.x0);
+  const prop = (label, value) => '<tr><th scope="row">'+label+'</th><td>'+value+'</td></tr>';
+  const propTable = body => '<table class="props"><tbody>'+body+'</tbody></table>';
+  const page = (title, body, cls="") => `<section class="sheet ${cls}"><header><span class="brand">Scale Pro</span><span>Оценка неопределенности</span></header><h1>${title}</h1>${body}</section>`;
+  const stat = (label, value) => `<div class="stat"><span>${label}</span><strong>${value}</strong></div>`;
+  const first = page("Отчет об оценке неопределенности измерений", `
+    <div class="meta">№ __________________ &emsp; Дата __________________</div>
+    <div class="hero"><span>Расширенная неопределенность</span><strong><i>U</i> = ${num(expanded)} ${commonUnit}</strong></div>
+    <div class="stats">${stat("Суммарная стандартная, u<sub>c</sub>", num(uc)+" "+commonUnit)}${stat("Коэффициент охвата, k", num(k))}${stat("Относительная расширенная, U<sub>rel</sub>", X != null && X !== 0 ? num(expanded / X * 100,4)+" %" : "—")}</div>
+    <h2>Метод оценки</h2><p>Источники неопределенности и их стандартные неопределенности приведены в бюджете. Для типа A используется серия наблюдений, для типа B — заданные параметры распределения.</p>
+    <p>Методические документы, указанные в проекте Scale Pro: JCGM 100:2008 (GUM), РИ 03-07.13 СМ «Выражение и оценивание неопределенности результатов измерения» и СТ РК 2.184-2010 «Оценка неопределенности при калибровке и поверке средств измерений».</p>
+    <h2>Модель расчета</h2><div class="formula">u<sub>c</sub> = √(∑ u<sub>i</sub>²) &emsp; U = k · u<sub>c</sub></div>
+    <p>Здесь u<sub>i</sub> — стандартная неопределенность отдельного источника. В расчете коэффициенты чувствительности равны единице, корреляция между различными источниками принята равной нулю.</p>
+    <div class="signature"><span>Расчет выполнил</span><b>${results.fio ? safe(results.fio) : "________________________"}</b></div>`);
+  const budget = page("Бюджет неопределенности", `
+    <table class="budget"><thead><tr>${["Источник","Ед. изм.","Оценка","Интервал¹","Тип","Распределение","Станд. неопред., uᵢ","Степени свободы, ν","Коэфф. чувств., cᵢ","Вклад, %"].map(h=>"<th>"+h+"</th>").join("")}</tr></thead>
+    <tbody>${rows.map((r,i)=>`<tr><th scope="row">${name(r,i)}</th><td>${safe(r.unit)}</td><td>${num(estimate(sources[i]))}</td><td>${interval(sources[i])}</td><td>${r.type}</td><td>${safe(r.dist)}</td><td>${num(r.u)}</td><td>${safe(r.nu)}</td><td>1</td><td>${num(percent(r),2)}</td></tr>`).join("")}</tbody></table>
+    <p class="note">¹ Для типа B показаны введенные границы либо отклонение от центра интервала.</p>
+    <h2>Диаграмма Парето</h2><p class="note">Доля каждого источника в сумме квадратов стандартных неопределенностей, %.</p>
+    ${rows.map((r,i)=>({r,i})).sort((a,b)=>b.r.u**2-a.r.u**2).map(({r,i})=>`<div class="barrow"><span>${name(r,i)}</span><div class="track"><div style="width:${percent(r) || 0}%"></div></div><b>${num(percent(r),2)}</b></div>`).join("")}`, "wide");
+  const detail = sources.map((s,i)=>{
+    const r = rows[i];
+    const bounds = s.intervalMode === "bounds";
+    const half = bounds ? calcTypeB_a_fromBounds(s.low,s.high) : parseNumberSafe(s.a);
+    const pars = prop("Распределение",safe(r.dist)) + prop("Единица измерения",safe(s.unit)) +
+      prop("Значение оценки",num(estimate(s))) + prop("Стандартная неопределенность", num(r.u)) +
+      (s.kind === "A" ? prop("Количество наблюдений",s.observations.length) :
+        prop("Интервал",interval(s)) + prop("Полуширина интервала, a",num(half)) +
+        (r.dist==="Нормальное" ? prop("Уровень доверия, p",safe(s.p)) : "") +
+        prop("Делитель",num(calcTypeBDivider(r.dist,s.p))));
+    const formula = s.kind === "A" ? "u<sub>A</sub> = √[∑(xᵢ − x̄)² / (n · (n − 1))]" :
+      (bounds ? "a = (x<sub>верх</sub> − x<sub>низ</sub>) / 2 &emsp; " : "") + "u<sub>B</sub> = a / " + num(calcTypeBDivider(r.dist,s.p));
+    return page(name(r,i), `<p class="meta">Источник стандартной неопределенности · Тип ${s.kind}</p>
+      ${s.desc ? '<p class="desc">'+escapeHtml(s.desc)+'</p>' : ""}
+      <h2>Параметры источника</h2>${propTable(pars)}<h2>Формула расчета</h2><div class="formula">${formula}</div>
+      ${s.kind==="A" ? '<h2>Результаты наблюдений</h2><table><thead><tr><th>№</th><th>Значение'+(s.unit ? ', '+safe(s.unit):'')+'</th></tr></thead><tbody>'+s.observations.map((v,j)=>'<tr><td>'+(j+1)+'</td><td>'+safe(v)+'</td></tr>').join("")+'</tbody></table>' : ""}`);
+  }).join("");
+  let matrices = "";
+  for(let start=0; start<rows.length; start+=8){
+    const columns=rows.slice(start,start+8);
+    matrices+=`<table class="matrix"><thead><tr><th>Источник</th>${columns.map((r,j)=>"<th>"+name(r,start+j)+"</th>").join("")}</tr></thead><tbody>${rows.map((r,i)=>"<tr><th>"+name(r,i)+"</th>"+columns.map((_,j)=>i===start+j?'<td class="diag">1</td>':"<td>0</td>").join("")+"</tr>").join("")}</tbody></table>`;
+  }
+  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scale Pro — Отчет об оценке неопределенности</title><style>
+    *{box-sizing:border-box}body{margin:0;background:#e9efec;color:#193632;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+    nav{margin:14px auto;max-width:210mm;text-align:right;padding:0 10px}button{background:#175448;color:white;border:0;border-radius:6px;padding:11px 20px;font:inherit;cursor:pointer}
+    .sheet{background:white;max-width:210mm;margin:18px auto;padding:14mm;box-shadow:0 2px 16px #18352c12;overflow-wrap:anywhere}
+    .wide{max-width:297mm}header,.signature,.stats,.barrow{display:flex;align-items:center}
+    header{justify-content:space-between;border-bottom:2px solid #236555;padding-bottom:10px;color:#4e6861;font-size:12px}.brand{font-size:20px;font-weight:700;color:#1d5448}
+    h1{font-size:30px;line-height:1.14;letter-spacing:-.6px;margin:24px 0 8px}h2{font-size:18px;margin:23px 0 8px;color:#1c5146}
+    .meta,.note,.stat span,.signature span{color:#50675e}.meta,.note{font-size:13px}.hero{background:#e4f1ea;border-left:5px solid #246a55;padding:15px 20px;margin-top:24px}
+    .hero strong,.stat strong,.stat span{display:block}.hero strong{font-size:32px}.stats{align-items:stretch;gap:16px;flex-wrap:wrap;margin:16px 0}.stat{flex:1;border-bottom:1px solid #b6c9c0;padding:0 0 8px}.stat span{font-size:13px}.stat strong{font-size:19px}
+    .formula{font:italic 19px/1.5 Georgia,serif;padding:10px 15px;border-left:3px solid #87b39d;background:#f1f6f3}
+    .signature{gap:20px;border-top:1px solid #bacbc4;margin-top:26px;padding-top:12px}.desc{white-space:pre-wrap}
+    table{border-collapse:collapse;width:100%;table-layout:fixed;margin:12px 0;font-variant-numeric:tabular-nums}td,th{padding:6px 7px;text-align:left;border-bottom:1px solid #ccd9d2;vertical-align:top}
+    thead th{background:#e1eee6;color:#214c40}tbody tr:nth-child(even){background:#f6f8f6}.props th{width:52%;font-weight:500}.props td{font-weight:600}
+    .budget{font-size:12px}.budget th,.budget td{padding:6px 4px}.matrix td,.matrix th{text-align:center}.diag{font-weight:bold;background:#d9e9df}
+    .barrow{gap:12px;margin:7px 0}.barrow span{width:24%}.track{flex:1;height:9px;background:#e1eae5}.track div{height:100%;background:#347c65}.barrow b{width:5em;text-align:right}
+    @media screen and (max-width:760px){.sheet{padding:18px;margin:8px;overflow-x:auto}.budget{min-width:720px}h1{font-size:24px}}
+    @page{size:A4 portrait;margin:15mm}@page budget{size:A4 landscape;margin:13mm}
+    @media print{body{background:white;font-size:10pt}nav{display:none}.sheet{margin:0;padding:0;max-width:none;box-shadow:none;break-before:page}.sheet:first-of-type{break-before:auto}.wide{page:budget}
+    thead{display:table-header-group}tr,.formula,.barrow,.signature,.stats,.hero{break-inside:avoid}h1,h2,header{break-after:avoid}h1{font-size:21pt}h2{font-size:13pt}.budget{font-size:9pt}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+    </style></head><body><nav><button onclick="window.print()">Печать / сохранить PDF</button></nav>${first}${budget}${detail}${page("Матрица корреляции","<p>Принятые коэффициенты корреляции между входными величинами.</p>"+matrices)}</body></html>`;
 }
 
 
+function reportInputsReady(){
+
+  const sources = tabs.filter(t => t.kind === "A" || t.kind === "B");
+  if(!sources.length){document.getElementById("btn-add").click();return false}
+  for(const s of sources){
+    const ok = s.kind === "A"
+      ? Number.isInteger(Number(s.n)) && Number(s.n)>=2 && s.observations.length===Number(s.n) && s.observations.every(v=>parseNumberSafe(v)!==null)
+      : s.intervalMode==="bounds" ? parseNumberSafe(s.low)!==null && parseNumberSafe(s.high)!==null && parseNumberSafe(s.low)<=parseNumberSafe(s.high)
+      : parseNumberSafe(s.a)!==null && parseNumberSafe(s.a)>=0;
+    if(!ok){
+      setActiveTab(s.id);
+      alert(s.kind==="A" ? "Проверьте количество и значения наблюдений." : "Проверьте границы или полуширину интервала.");
+      return false;
+    }
+  }
+  return true;
+}
 
 async function doCalcFromUI(){
-
+  if(!reportInputsReady()) return;
   const payload={
     k:2,
     X:123,
@@ -2378,7 +1877,7 @@ async function doCalcFromUI(){
     // === если есть — обновляем и переносим в конец ===
     if(resTab){
 
-      resTab.results = data;
+      resTab.results ||= {};
 
       const idx = tabs.findIndex(x=>x.id===resTab.id);
       if(idx !== -1){
@@ -2448,23 +1947,20 @@ document.getElementById("btn-add").onclick=function(){
 
 document.getElementById("btn-pdf").onclick=function(){
 
-  const html = build_html_report_v2_js();
-
-  const w = window.open("");
-  w.document.open();
-  w.document.write(html);
-  w.document.close();
-
-  const mj = w.document.createElement("script");
-  mj.src = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js";
-  w.document.head.appendChild(mj);
-
-mj.onload = function(){
-  if(w.MathJax){
-    w.MathJax.typesetPromise();
+  if(!reportInputsReady()) return;
+  const kField = document.getElementById("res-k");
+  const result = tabs.find(t => t.kind === "R")?.results;
+  const k = parseNumberSafe(kField ? kField.value : result?.k);
+  if(k === null || k <= 0){
+    alert("Укажите положительный коэффициент охвата в результатах расчета.");
+    if(kField) kField.focus();
+    return;
   }
-};
-
+  const w = window.open("");
+  if(!w){alert("Разрешите открытие нового окна для просмотра отчета.");return;}
+  w.document.open();
+  w.document.write(build_html_report_v2_js());
+  w.document.close();
   w.focus();
 };
 
@@ -2696,6 +2192,7 @@ if(fileOpenEl){
       try{
         const obj = JSON.parse(String(reader.result || ""));
         loadProjectPayload(obj);
+        autoSaveProject();
       }catch(e){
         alert("Ошибка открытия проекта");
       }
@@ -2727,6 +2224,7 @@ document.addEventListener("keydown", function(e){
 
 
   if(e.key !== "Escape") return;
+  document.body.classList.remove("modal-open");
 
   const pType = document.getElementById("popup-type");
   const pObs  = document.getElementById("popup-obs");
@@ -2762,22 +2260,13 @@ document.addEventListener("mousedown", function(e){
 
 });
 
-// === AUTOLOAD PROJECT ===
-try{
+renderActiveTab();
+try {
   const saved = localStorage.getItem("scalepro_autosave");
-  if(saved){
-    const obj = JSON.parse(saved);
-    loadProjectPayload(obj);
-  }
-}catch(e){}
-
-try{
-  const saved = localStorage.getItem("scalepro_autosave");
-  if(saved){
-    loadProjectPayload(JSON.parse(saved));
-  }
-}catch(e){}
-
+  if(saved) loadProjectPayload(JSON.parse(saved));
+} catch(e) {}
+document.getElementById("tab-content").addEventListener("input",autoSaveProject);
+document.getElementById("tab-content").addEventListener("change",autoSaveProject);
 // === НОВЫЙ ПРОЕКТ ===
 const btnNew = document.getElementById("btn-new");
 
