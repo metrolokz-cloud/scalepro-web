@@ -71,6 +71,45 @@ kbd{font:600 .7rem/1.1 "Segoe UI",sans-serif;padding:3px 5px;border-radius:4px;b
 .measure.primary-value{background:#e2f0df;border-color:#b7ceaf;color:#204a35}.measure label{font-size:.88rem;line-height:1.35;color:#3d564a}.measure input{width:100%;min-width:0;background:none;border:0;padding:0;font:700 clamp(1.03rem,2vw,1.52rem)/1.25 ScaleHeading,"Segoe UI",sans-serif;color:inherit;font-variant-numeric:tabular-nums;text-overflow:ellipsis}.measure.primary-value input{font-size:clamp(1.18rem,2.3vw,1.72rem)}
 .budget-scroll{overflow:auto;max-width:100%}.budget-table{width:100%;min-width:870px;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums}.budget-table td,.budget-table th,.obs-scroll td,.obs-scroll th{padding:9px;text-align:left;border-bottom:1px solid var(--line)}.budget-table th,.obs-scroll th{background:#eef3ef;font-weight:600;color:#395344;vertical-align:bottom}.budget-table td{overflow-wrap:anywhere}.budget-table tbody tr:nth-child(even){background:#fafcfa}
 .export-row{display:flex;flex-wrap:wrap;gap:10px}
+.developer-contact { margin: 20px auto 0; }
+.developer-contact summary {
+  width: fit-content;
+  padding: 5px 0;
+  color: var(--muted);
+  font-size: .82rem;
+  cursor: pointer;
+}
+.developer-contact summary:hover { color: var(--green); }
+.developer-contact details[open] address { margin-top: 8px; }
+#work-view:not([hidden]) ~ .developer-contact { display: none; }
+#help-view:not([hidden]) ~ .developer-contact { max-width: 820px; }
+.developer-contact address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px clamp(20px, 3vw, 42px);
+  font-style: normal;
+}
+.developer-credit, .developer-contact a {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  line-height: 1.45;
+}
+.developer-credit { margin-right: auto; }
+.developer-credit strong { font-size: 1rem; font-weight: 650; }
+.developer-contact small { font-size: .8rem; color: var(--muted); }
+.developer-contact a {
+  min-height: 44px;
+  color: var(--green);
+  text-decoration: none;
+  font-size: .94rem;
+}
+.developer-contact a span { text-decoration: underline; text-underline-offset: .19em; }
+.developer-contact a:hover span { color: var(--green-dark); }
+@media (max-width: 640px) {
+  .developer-credit { flex-basis: 100%; }
+}
 .help-view{max-width:820px;margin:0 auto}.help-view>h1{margin:14px 0 24px}.guide{overflow:hidden}.guide details{padding:0 22px}.guide details+details{border-top:1px solid var(--line)}
 .guide summary{padding:16px 0;cursor:pointer;font-weight:650}.guide details[open] summary{color:var(--green)}.guide p,.guide ol{margin:0 0 17px;line-height:1.65}.guide ol{padding-left:22px}.guide li+li{margin-top:6px}
 dialog{width:min(595px,calc(100% - 28px));max-height:88vh;margin:auto;border:1px solid var(--line);border-radius:16px;padding:0;box-shadow:0 14px 80px #102d243d;color:var(--ink);background:#fff}
@@ -186,6 +225,25 @@ dialog::backdrop{background:#0f2521a6}.dialog-inner{padding:24px}.dialog-head{di
     <details><summary>Вернуться на главную или удалить источник</summary><p>Нажмите <b>Scale Pro</b> вверху страницы, чтобы вернуться на главную. Текущий расчет сохранится.</p><p>Выберите источник в списке и нажмите <b>Удалить источник</b>. Подтвердите удаление. Перед удалением данных, которые могут понадобиться, сохраните проект в файл.</p></details>
 </div>
   </section>
+  <footer class="developer-contact" aria-label="Контакты разработчика">
+    <details id="developer-details">
+      <summary>О разработчике</summary>
+      <address>
+        <p class="developer-credit">
+          <small>Разработчик Scale Pro</small>
+          <strong>Есимжан Камалов</strong>
+        </p>
+        <a href="mailto:metrolokz@gmail.com">
+          <small>Почта</small>
+          <span>metrolokz@gmail.com</span>
+        </a>
+        <a href="https://wa.me/77755313116" target="_blank" rel="noopener noreferrer">
+          <small>WhatsApp</small>
+          <span>+7 775 531-31-16</span>
+        </a>
+      </address>
+    </details>
+  </footer>
 </main>
 
 <dialog id="popup-type" aria-labelledby="type-title">
@@ -235,6 +293,7 @@ function sourceName(tab){
 
 function switchView(view){
   const changed = currentView !== view;
+  if(changed) byId("developer-details").open = false;
   currentView = view;
   byId("home-view").hidden = view !== "home";
   byId("work-view").hidden = view !== "workspace";
